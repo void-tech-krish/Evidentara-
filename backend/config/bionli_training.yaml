@@ -1,0 +1,114 @@
+# =============================================================================
+# Evidentara — BioNLI BiomedBERT Training Configuration
+# Phase 5.2B: Training Preparation & Hyperparameter Specification
+# =============================================================================
+
+experiment:
+  name: "bionli_biomedbert_base_finetuning"
+  phase: "5.2C"
+  description: "Fine-tuning BiomedBERT on BioNLI balanced distribution for biomedical claim verification"
+  seed: 42
+
+model:
+  pretrained_model_name_or_path: "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext"
+  model_type: "bert"
+  num_labels: 2
+  id2label:
+    0: "inconsistent"
+    1: "consistent"
+  label2id:
+    "inconsistent": 0
+    "consistent": 1
+
+data:
+  train_file: "backend/data/processed/verification/biomedical/bionli/train_prepared.jsonl"
+  dev_file: "backend/data/processed/verification/biomedical/bionli/dev_prepared.jsonl"
+  raw_train_file: "backend/data/raw/verification/biomedical/bionli/official_data/balanced/train_balanced.csv"
+  raw_dev_file: "backend/data/raw/verification/biomedical/bionli/official_data/balanced/dev_balanced.csv"
+  
+  # Sequence length specification:
+  # Candidate default: 256 (for initial low-VRAM baseline)
+  # Empirical recommendation: 384 or 512
+  # Measurement evidence: At 256 tokens, 77.56% of pairs are truncated. At 384 tokens, 21.75% are truncated.
+  # At 512 tokens, only 3.55% of pairs are truncated (96.45% complete preservation).
+  candidate_max_length: 256
+  recommended_max_length: 384
+  full_context_max_length: 512
+  max_length: 256
+
+training:
+  epochs: 3
+  per_device_train_batch_size: 2
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 8
+  effective_batch_size: 16  # 2 * 8 = 16
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  lr_scheduler_type: "linear"
+  max_grad_norm: 1.0
+
+loss_and_weighting:
+  # Training data are balanced (50.32% consistent / 49.68% inconsistent);
+  # automatic class weighting is NOT recommended.
+  use_class_weights: false
+
+evaluation:
+  evaluation_strategy: "epoch"
+  save_strategy: "epoch"
+  save_total_limit: 2
+  load_best_model_at_end: true
+  
+  # Because development distribution is imbalanced (22.02% consistent / 77.98% inconsistent),
+  # standard accuracy is biased. Use macro_f1 and balanced_accuracy for model selection.
+  early_stopping_metric: "macro_f1"
+  early_stopping_mode: "max"
+  early_stopping_patience: 2
+  
+  primary_metrics:
+    - "macro_f1"
+    - "balanced_accuracy"
+    - "accuracy"
+    - "f1_consistent"
+    - "f1_inconsistent"
+
+  # Evaluation must break down performance by the 12 perturbation categories
+  subgroup_evaluation:
+    enabled: true
+    categories:
+      - "pos"
+      - "SEP"
+      - "SEN"
+      - "SREO"
+      - "posToNeg"
+      - "LPR"
+      - "swap_number"
+      - "generation_nd_SEN"
+      - "generation"
+      - "generation_nd"
+      - "SRE"
+      - "negToPos"
+      - "generation_nd_SRE"
+
+hardware_environments:
+  # Current detected environment
+  active_environment: "cpu_fallback"
+  
+  cpu_fallback:
+    device: "cpu"
+    pytorch_version: "2.15.0+cpu"
+    fp16: false
+    dataloader_num_workers: 0
+    estimated_epoch_time_minutes: 25.0
+    
+  cuda_environment:
+    device: "cuda:0"
+    target_gpu: "NVIDIA GeForce RTX 4050 Laptop GPU (6GB VRAM)"
+    fp16: true
+    dataloader_num_workers: 2
+    recommended_pytorch_wheel: "torch==2.3.0+cu121 or torch==2.4.0+cu121"
+    estimated_epoch_time_minutes: 3.5
+
+outputs:
+  output_dir: "backend/storage/models/biomedical/biomedbert-base-bionli"
+  logging_dir: "backend/storage/logs/biomedbert_bionli"

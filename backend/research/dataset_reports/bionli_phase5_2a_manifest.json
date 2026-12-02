@@ -1,0 +1,198 @@
+{
+  "phase": "5.2A",
+  "dataset_name": "BioNLI (Biomedical Natural Language Inference)",
+  "official_url": "https://stonybrooknlp.github.io/BioNLI/",
+  "paper": "BioNLI: Generating a Biomedical NLI Dataset Using Lexico-semantic Constraints for Adversarial Examples (Bastan et al., EMNLP 2022 Findings)",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "audit_timestamp": "2026-11-24T17:35:38.531174+00:00",
+  "dataset_distributions": {
+    "balanced": {
+      "status": "fully_acquired",
+      "source": "Google Drive (Folder ID: 1-zNfaoDdszvu8cTCRqx9s1EWM2qZ0wcI)",
+      "local_directory": "backend/data/raw/verification/biomedical/bionli/official_data/balanced",
+      "files": {
+        "train_balanced.csv": {
+          "relative_path": "backend/data/raw/verification/biomedical/bionli/official_data/balanced/train_balanced.csv",
+          "size_bytes": 9686555,
+          "sha256": "41a144a904c3080a1683425b7dccee9815b17cf8a6a317b397bab9abbee64ca0",
+          "split": "train",
+          "description": "Official BioNLI balanced training split (1 perturbation or positive per unique PMID)",
+          "rows": 5544,
+          "unique_pmids": 5544,
+          "positive_count": 2790,
+          "positive_percentage": 50.32,
+          "negative_count": 2754,
+          "negative_percentage": 49.68,
+          "perturbation_breakdown": {
+            "pos": 2790,
+            "generation_nd_SEN": 522,
+            "SEP": 452,
+            "SEN": 413,
+            "SREO": 335,
+            "LPR": 311,
+            "swap_number": 256,
+            "generation": 162,
+            "posToNeg": 151,
+            "SRE": 80,
+            "generation_nd": 57,
+            "negToPos": 8,
+            "generation_nd_SRE": 7
+          }
+        },
+        "dev_balanced.csv": {
+          "relative_path": "backend/data/raw/verification/biomedical/bionli/official_data/balanced/dev_balanced.csv",
+          "size_bytes": 22364799,
+          "sha256": "857ba1517356c43efc3c0603bdca5dae18a8809ca637ee7d5cca48b85f5efe3c",
+          "split": "dev",
+          "description": "Official BioNLI balanced validation split (multi-perturbation per PMID for comprehensive sensitivity evaluation)",
+          "rows": 12806,
+          "unique_pmids": 2820,
+          "positive_count": 2820,
+          "positive_percentage": 22.02,
+          "negative_count": 9986,
+          "negative_percentage": 77.98,
+          "perturbation_breakdown": {
+            "pos": 2820,
+            "SEP": 2820,
+            "SEN": 2820,
+            "SREO": 2346,
+            "posToNeg": 985,
+            "LPR": 403,
+            "swap_number": 355,
+            "negToPos": 90,
+            "generation_nd_SEN": 74,
+            "generation": 38,
+            "generation_nd": 27,
+            "SRE": 26,
+            "generation_nd_SRE": 2
+          }
+        },
+        "test.csv": {
+          "relative_path": "backend/data/raw/verification/biomedical/bionli/official_data/balanced/test.csv",
+          "size_bytes": 11645505,
+          "sha256": "9bbbe4fc929175b05025f43f69d5f07725510009c6afe0ea74eca30e28589e74",
+          "split": "test_public_drive",
+          "description": "Test set file present in official public Google Drive folder (audited; contains duplicate rows and dev overlap)",
+          "rows": 6308,
+          "unique_pmids": 1112,
+          "positive_count": 1224,
+          "positive_percentage": 19.4,
+          "negative_count": 5084,
+          "negative_percentage": 80.6,
+          "perturbation_breakdown": {
+            "pos": 1224,
+            "SEN": 1224,
+            "SEP": 1224,
+            "SREO": 1089,
+            "posToNeg": 560,
+            "LPR": 317,
+            "swap_number": 300,
+            "generation_nd_SEN": 148,
+            "generation": 76,
+            "generation_nd": 54,
+            "SRE": 50,
+            "negToPos": 38,
+            "generation_nd_SRE": 4
+          }
+        }
+      }
+    },
+    "full": {
+      "status": "access_restricted",
+      "source": "Google Drive (Folder ID: 172mD0VQ0OcW33aD0AnO9BpQExFjlpLHK)",
+      "local_directory": "backend/data/raw/verification/biomedical/bionli/official_data/full",
+      "note": "Folder requires authentication / domain permissions (HTTP 302 to Google Accounts sign-in); published statistics audited from bastan-etal-2022-bionli paper assets."
+    }
+  },
+  "schema_specification": {
+    "columns": [
+      "pmid",
+      "supp_set",
+      "conclusion",
+      "label_cat",
+      "ori_conclusion"
+    ],
+    "fields": {
+      "pmid": "PubMed Identifier of the underlying biomedical source abstract",
+      "supp_set": "Premise consisting of supporting sentences extracted from the abstract",
+      "conclusion": "Hypothesis sentence (either the original consistent conclusion or adversarial perturbation)",
+      "label_cat": "Categorical perturbation identifier ('pos' for consistent; 12 perturbation types for inconsistent)",
+      "ori_conclusion": "Original unperturbed conclusion sentence from the biomedical abstract"
+    },
+    "binary_label_mapping": {
+      "pos": 1,
+      "SEP": 0,
+      "SEN": 0,
+      "SREO": 0,
+      "posToNeg": 0,
+      "LPR": 0,
+      "swap_number": 0,
+      "generation_nd_SEN": 0,
+      "generation": 0,
+      "generation_nd": 0,
+      "SRE": 0,
+      "negToPos": 0,
+      "generation_nd_SRE": 0
+    },
+    "perturbation_taxonomy": {
+      "pos": "Original abstract conclusion sentence (Consistent / Entailment)",
+      "SEN": "Swap Entity Noun: replaces biomedical entities with alternative entity nouns",
+      "SEP": "Swap Entity Pair: swaps positions of interacting biomedical entity pairs",
+      "SRE": "Swap Relation Entity: swaps relational verbs/predicates between entities",
+      "SREO": "Swap Relation Entity Order: alters predicate argument direction",
+      "posToNeg": "Verbal negation: asserts negative polarity on positive conclusion",
+      "negToPos": "Verbal negation: asserts positive polarity on negative conclusion",
+      "swap_number": "Numeric perturbation: alters dosages, percentages, or sample counts",
+      "LPR": "Lexical Perturbation Role: swaps semantic roles of interacting participants",
+      "GEN": "Neuro-logic controllable generation: synthetic counterfactual conclusion",
+      "GEN-ND": "Neuro-logic decoding with entity/relation constraints"
+    }
+  },
+  "leakage_audit": {
+    "train_dev_pmid_overlap": 0,
+    "train_test_pmid_overlap": 0,
+    "dev_test_pmid_overlap": 112,
+    "train_dev_premise_text_overlap": 0,
+    "train_test_premise_text_overlap": 0,
+    "dev_test_premise_text_overlap": 112,
+    "verdict": "Strict zero leakage between train_balanced and dev_balanced. Test set from public Drive folder has 112 overlapping PMIDs with dev and 695 duplicate rows; dev_balanced is recommended for validation and model selection."
+  },
+  "base_model_audit": {
+    "model_identifier": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+    "alias": "microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext",
+    "parameters": "110M",
+    "vocab_size": 30522,
+    "hidden_size": 768,
+    "num_layers": 12,
+    "num_attention_heads": 12,
+    "max_sequence_length": 512,
+    "tokenizer_compatibility": "Verified (AutoConfig / BertTokenizerFast compatible)",
+    "weights_download_status": "deferred_to_phase5_2b"
+  },
+  "hardware_audit": {
+    "gpu_model": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "vram_total_bytes": 6439305216,
+    "vram_total_gb": 6.0,
+    "vram_free_gb": 4.77,
+    "driver_version": "581.32",
+    "cuda_version": "13.0",
+    "host_ram_total_gb": 15.27,
+    "host_ram_available_gb": 3.8,
+    "cpu_cores_logical": 12,
+    "disk_free_gb": 203.48,
+    "python_env_torch": "2.15.0+cpu",
+    "training_recommendation": {
+      "batch_size": 16,
+      "gradient_accumulation_steps": 2,
+      "effective_batch_size": 32,
+      "max_seq_length": 256,
+      "precision": "fp16 with PyTorch CUDA or CPU training"
+    }
+  },
+  "recommendation_for_phase5_2b": {
+    "training_dataset": "backend/data/raw/verification/biomedical/bionli/official_data/balanced/train_balanced.csv",
+    "validation_dataset": "backend/data/raw/verification/biomedical/bionli/official_data/balanced/dev_balanced.csv",
+    "task_formulation": "Binary classification (label 1: consistent / pos; label 0: inconsistent / adversarial perturbation)",
+    "justification": "train_balanced provides optimal 50.32% / 49.68% class balance across 12 adversarial strategies with exactly 1 instance per PMID and strict 0% leakage into dev_balanced. dev_balanced provides 12,806 comprehensive multi-perturbation benchmarks for unbiased sensitivity evaluation."
+  }
+}

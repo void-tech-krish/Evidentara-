@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "1.0.0",
+  "additionalProperties": false,
+  "description": "Strict Phase 5.5 calibration record contract.",
+  "properties": {
+    "sample_id": {
+      "minLength": 1,
+      "title": "Sample Id",
+      "type": "string"
+    },
+    "pair_id": {
+      "minLength": 1,
+      "title": "Pair Id",
+      "type": "string"
+    },
+    "claim_id": {
+      "minLength": 1,
+      "title": "Claim Id",
+      "type": "string"
+    },
+    "evidence_id": {
+      "minLength": 1,
+      "title": "Evidence Id",
+      "type": "string"
+    },
+    "source_group_id": {
+      "description": "PMID or independent document-group ID",
+      "minLength": 1,
+      "title": "Source Group Id",
+      "type": "string"
+    },
+    "task_name": {
+      "enum": [
+        "medical_nli",
+        "biomedical_nli"
+      ],
+      "title": "Task Name",
+      "type": "string"
+    },
+    "model_backend": {
+      "minLength": 1,
+      "title": "Model Backend",
+      "type": "string"
+    },
+    "model_id": {
+      "minLength": 1,
+      "title": "Model Id",
+      "type": "string"
+    },
+    "checkpoint_sha256": {
+      "minLength": 16,
+      "title": "Checkpoint Sha256",
+      "type": "string"
+    },
+    "raw_logits": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Raw Logits"
+    },
+    "predicted_probabilities": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Predicted Probabilities"
+    },
+    "gold_label": {
+      "minLength": 1,
+      "title": "Gold Label",
+      "type": "string"
+    },
+    "gold_label_schema_version": {
+      "minLength": 1,
+      "title": "Gold Label Schema Version",
+      "type": "string"
+    },
+    "gold_label_source": {
+      "minLength": 1,
+      "title": "Gold Label Source",
+      "type": "string"
+    },
+    "label_mapping_contract_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Label Mapping Contract Id"
+    },
+    "independent_annotation_status": {
+      "minLength": 1,
+      "title": "Independent Annotation Status",
+      "type": "string"
+    },
+    "adjudication_status": {
+      "minLength": 1,
+      "title": "Adjudication Status",
+      "type": "string"
+    },
+    "pool_provenance": {
+      "minLength": 1,
+      "title": "Pool Provenance",
+      "type": "string"
+    },
+    "partition": {
+      "enum": [
+        "calibration_fit",
+        "calibration_eval",
+        "train",
+        "dev",
+        "test"
+      ],
+      "title": "Partition",
+      "type": "string"
+    },
+    "duplicate_audit_passed": {
+      "default": false,
+      "title": "Duplicate Audit Passed",
+      "type": "boolean"
+    },
+    "overlap_audit_passed": {
+      "default": false,
+      "title": "Overlap Audit Passed",
+      "type": "boolean"
+    },
+    "synthetic_fixture": {
+      "default": false,
+      "title": "Synthetic Fixture",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "sample_id",
+    "pair_id",
+    "claim_id",
+    "evidence_id",
+    "source_group_id",
+    "task_name",
+    "model_backend",
+    "model_id",
+    "checkpoint_sha256",
+    "gold_label",
+    "gold_label_schema_version",
+    "gold_label_source",
+    "independent_annotation_status",
+    "adjudication_status",
+    "pool_provenance",
+    "partition"
+  ],
+  "title": "CalibrationRecord",
+  "type": "object"
+}

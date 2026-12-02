@@ -1,0 +1,54 @@
+{
+  "config.json_exists": true,
+  "config.json_size_bytes": 2160,
+  "model.safetensors_exists": true,
+  "model.safetensors_size_bytes": 598442860,
+  "tokenizer.json_exists": true,
+  "tokenizer.json_size_bytes": 3583497,
+  "tokenizer_config.json_exists": true,
+  "tokenizer_config.json_size_bytes": 351,
+  "manifest_exists": true,
+  "config.json_sha256_match": true,
+  "config.json_sha256_actual": "f46a95db868d9f4a5ba59134ab6d3e2f035200ba8e7c569a2f132c91b60e85e5",
+  "model.safetensors_sha256_match": true,
+  "model.safetensors_sha256_actual": "865233d4f74e5039c91b07e17d685384671c11b031d1174a03b1a184791b384f",
+  "tokenizer.json_sha256_match": true,
+  "tokenizer.json_sha256_actual": "d6c1ef6188d7a3756440d69a407649c3cbfc85864dc48bc1dbe226a3df65d8ec",
+  "tokenizer_config.json_sha256_match": true,
+  "tokenizer_config.json_sha256_actual": "cbea6a0ec8bf4a66475f458a359223ec17f1ac36b2f5797036a76140daa065de",
+  "all_sha256_match": true,
+  "model_loaded": true,
+  "model_load_time_seconds": 11.012,
+  "architecture": "ModernBertForSequenceClassification",
+  "num_labels": 3,
+  "id2label": {
+    "0": "entailment",
+    "1": "neutral",
+    "2": "contradiction"
+  },
+  "configured_backend": "modernbert_mednli",
+  "device_is_cpu": true,
+  "actual_device": "cpu",
+  "real_inference": {
+    "premise": "Clinical examination revealed acute appendicitis with localized peritonitis requiring surgical resection.",
+    "hypothesis": "The patient had an inflamed appendix.",
+    "predicted_label": "entailment",
+    "raw_score": 3.23,
+    "raw_logits": {
+      "entailment": 3.23,
+      "neutral": -1.2243,
+      "contradiction": -3.1809
+    },
+    "uncalibrated_probabilities": {
+      "entailment": 0.9869,
+      "neutral": 0.0115,
+      "contradiction": 0.0016
+    },
+    "confidence": null,
+    "calibrated": false,
+    "calibration_status": "not_calibrated",
+    "latency_ms": 100.2
+  },
+  "uncalibrated_verified": true,
+  "heuristic_verifier_available": true
+}

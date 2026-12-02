@@ -1,0 +1,96 @@
+{
+  "generated_at": "2026-12-01T10:37:12.536888+00:00",
+  "corpus_summary": {
+    "medical_docs_v1": 16407,
+    "medical_docs_v2": 15788,
+    "medical_quarantined": 619,
+    "medical_chunks_v1": 22661,
+    "medical_chunks_v2": 27859,
+    "biomedical_docs_v1": 588,
+    "biomedical_docs_v2": 582,
+    "biomedical_chunks_v2": 1302
+  },
+  "calibration_status": "CALIBRATION_NOT_READY",
+  "step6f_comparison_table": [
+    {
+      "metric": "Medical Recall@10 (Exhaustive Multi-Doc Qrels)",
+      "baseline": "NOT EVALUATED",
+      "improved": "NOT EVALUATED",
+      "change": "NOT EVALUATED",
+      "sample_counts": "22,661 v1 / 27,859 v2 chunks; 0 exhaustive multi-doc qrels",
+      "limitations": "MedQuAD has no exhaustive multi-document relevance labels across all corpus chunks."
+    },
+    {
+      "metric": "Medical Known-Item Origin Recall@10 (Benchmark v1)",
+      "baseline": 0.9722,
+      "improved": 0.9722,
+      "change": 0.0,
+      "sample_counts": "N=36 disjoint unseen questions",
+      "limitations": "Origin-document lookup only (not exhaustive multi-doc qrels); gain comes from Step 1 colliding-ID recovery."
+    },
+    {
+      "metric": "Biomedical Recall@10 (Independent PubMed-Only)",
+      "baseline": 0.0,
+      "improved": 0.0,
+      "change": 0.0,
+      "sample_counts": "N=8 BioASQ queries; 0 / 116 GT PMIDs in local 495-abstract PubMed sample",
+      "limitations": "Zero GT PMID overlap with local PubMed-NCBI sample; external corpus expansion blocked by scope."
+    },
+    {
+      "metric": "Biomedical Recall@10 (BioASQ Full Corpus w/ Snippets)",
+      "baseline": 0.5866,
+      "improved": 0.601,
+      "change": 0.0144,
+      "sample_counts": "N=8 BioASQ queries (v1 Hybrid k=60 vs v2 Hybrid k=60 + MedCPT ret=20)",
+      "limitations": "Self-referential full corpus includes 93 BioASQ snippet chunks."
+    },
+    {
+      "metric": "Comparative Both-Entities Coverage (Held-Out + Step 2)",
+      "baseline": "6/6 (Bench), 10/12 (Step2)",
+      "improved": "6/6 (Bench), 12/12 (Step2)",
+      "change": "+100% coverage & 0 stubs across both sets",
+      "sample_counts": "N=6 held-out clinical comparative + N=12 Step 2 dev comparative",
+      "limitations": "Measured on top-5 retrieved evidence coverage & stub absence, not human answer grading."
+    },
+    {
+      "metric": "Answer Correctness (End-to-End Clinical Human Eval)",
+      "baseline": "NOT EVALUATED",
+      "improved": "NOT EVALUATED",
+      "change": "NOT EVALUATED",
+      "sample_counts": "0 / 400 pending Reviewer A/B clinical annotations",
+      "limitations": "No qualified physician/biomedical domain annotations received yet."
+    },
+    {
+      "metric": "Citation Precision (Comma-Aware Parser, Cohere / OpenRouter)",
+      "baseline": 0.75,
+      "improved": "Cohere 0.75; OpenRouter 1.0 (Pooled 0.875)",
+      "change": "+0.125 pooled",
+      "sample_counts": "N=4 diagnostic probes per provider (8 succeeded prompt_v2 calls)",
+      "limitations": "Small diagnostic probe set; 4/6 providers unavailable (Gemini 429, Groq 404, Z.ai 429, NVIDIA 410)."
+    },
+    {
+      "metric": "Unsupported Claim Rate (Lower Is Better)",
+      "baseline": 0.0833,
+      "improved": "Cohere 0.1357; OpenRouter 0.05 (Pooled 0.0929)",
+      "change": "Cohere +0.0524; OpenRouter 0.05",
+      "sample_counts": "N=4 diagnostic probes per provider (factual claims only, evidence_meta excluded)",
+      "limitations": "Uncalibrated NLI support/unsupported counts; Gemini/Groq/Z.ai/NVIDIA could not run."
+    },
+    {
+      "metric": "Medical Macro-F1 (Held-Out PhysioNet MedNLI)",
+      "baseline": "NOT EVALUATED",
+      "improved": "NOT EVALUATED",
+      "change": "NOT EVALUATED",
+      "sample_counts": "0 held-out PhysioNet rows locally (13/15 diagnostic unit probes pass)",
+      "limitations": "Credentialed PhysioNet MedNLI mli_test_v1.jsonl is absent locally."
+    },
+    {
+      "metric": "Biomedical Macro-F1 (Disjoint Held-Out BioNLI Test)",
+      "baseline": "Majority=0.4434; Heuristic=0.5076 (Dev=0.8365)",
+      "improved": 0.813,
+      "change": "+0.3054 vs Heuristic",
+      "sample_counts": "N=4,918 rows across 1,000 strictly train/dev-disjoint PMIDs (3,918 INCONSISTENT / 1,000 CONSISTENT)",
+      "limitations": "Held-out dataset has 112 dev-overlapping PMIDs removed from official balanced test.csv; calibrated=False."
+    }
+  ]
+}

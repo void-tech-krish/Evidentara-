@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "step_0_baseline",
+  "generated_at_utc": "2026-12-01T08:54:51.458099+00:00",
+  "models": {
+    "medical_embedding": "sentence-transformers/all-MiniLM-L6-v2",
+    "biomedical_embedding": "sentence-transformers/all-MiniLM-L6-v2",
+    "medical_reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "biomedical_reranker": "ncbi/MedCPT-Cross-Encoder",
+    "medical_nli": {
+      "model_id": "ygivenx/modernbert-base-mednli",
+      "backend": "modernbert_mednli",
+      "device": "cpu",
+      "checkpoint_sha256": "865233d4f74e5039c91b07e17d685384671c11b031d1174a03b1a184791b384f",
+      "calibrated": false
+    },
+    "biomedical_nli": {
+      "model_id": "BioNLI-BiomedBERT",
+      "base_model_id": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+      "backend": "bionli_biomedbert",
+      "device": "cpu",
+      "checkpoint_sha256": "4a9fdcc81e70428e3919f9d25c2b19f27246cea1418b717658214a28dab67bd4",
+      "calibrated": false
+    }
+  },
+  "datasets": {
+    "medical_documents": {
+      "path": "data/processed/medical/medical_documents.jsonl",
+      "count": 16407,
+      "unique_documents": 11721,
+      "chunks": 22661,
+      "sha256": "b73e2898d2e5d359277fed36cc57da808ca98def21a95447e5d9976891cf98e4"
+    },
+    "biomedical_documents": {
+      "path": "data/processed/biomedical/biomedical_documents.jsonl",
+      "count": 588,
+      "unique_documents": 583,
+      "chunks": 1303,
+      "sha256": "dcbb1dda45d0fd06ed67f66b4fd49def86e1f1846124526f50bbb912adf93342"
+    },
+    "mednli_raw_files_present": []
+  },
+  "retrieval_settings": {
+    "rrf_k": 60,
+    "hybrid_candidate_multiplier": 4,
+    "default_retrieve_k": 20,
+    "default_rerank_top_k": 5,
+    "chunk_size": 220,
+    "chunk_overlap": 40,
+    "evidence_token_budget_single": 1500,
+    "evidence_token_budget_mixed": 2000
+  },
+  "llm_provider_config_sanitized": {
+    "primary_provider": "gemini",
+    "external_generation_enabled": true,
+    "fallback_enabled": true,
+    "fallback_order": [
+      "groq",
+      "openrouter",
+      "zai",
+      "cohere",
+      "cloudflare",
+      "nvidia"
+    ],
+    "configured_providers": [
+      "gemini",
+      "groq",
+      "openrouter",
+      "zai",
+      "cohere",
+      "nvidia"
+    ],
+    "provider_models": {
+      "gemini": "gemini-2.5-flash",
+      "groq": "llama-3.3-70b-versatile",
+      "openrouter": "meta-llama/llama-3.3-70b-instruct",
+      "zai": "glm-4.7",
+      "cohere": "command-a-03-2025",
+      "cloudflare": "@cf/meta/llama-3.1-8b-instruct",
+      "nvidia": "meta/llama-3.3-70b-instruct"
+    }
+  },
+  "prompt_hashes": {
+    "MEDICAL_RAG_SYSTEM_PROMPT_sha256": "cdbd85ddc8bb31a51fc6318482bc76a6844970e7bd8b5ea38a9efb29f7aa46d9",
+    "BIOMEDICAL_RAG_SYSTEM_PROMPT_sha256": "87358d74c765c5d10778a9b7acc6a7da8ef769dae99e2d0f113cd5de5203eacc",
+    "MIXED_RAG_SYSTEM_PROMPT_sha256": "70ac33ee7771932d82401dc7dfe7e4c3383d5c7d2d0fda679c25f653e4363be3",
+    "build_grounded_user_prompt_sample_sha256": "0915ca4b38a8bbe0eb4c3bc538e8ec2d80ca91ff014d69e6ef10ac08c08467aa"
+  }
+}

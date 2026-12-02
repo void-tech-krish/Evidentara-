@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evidentara-backend"
+version = "0.1.0"
+description = "FastAPI Backend for Evidentara - Domain-Routed Medical & Biomedical AI Research Assistant"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "Evidentara Research Team" }
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+exclude = [
+    "legacy",
+    ".venv",
+    ".venv-bionli",
+    "data",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "C4",  # flake8-comprehensions
+]
+ignore = [
+    "E501", # Line too long (handled by formatter)
+    "E402", # Module level import not at top of file (needed for path bootstrapping)
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = [".venv", ".venv-bionli", "legacy", "data", "storage"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+python_classes = ["Test*"]
+pythonpath = ["."]

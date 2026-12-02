@@ -1,0 +1,916 @@
+{
+  "phase": "5.2D",
+  "title": "BioNLI-BiomedBERT Comprehensive Offline Evaluation & Error Analysis",
+  "timestamp": "2026-11-25T04:17:21.222407+00:00",
+  "scientific_limitation_notice": "Development-set evaluation after model selection. The dev_balanced split (12,806 examples) was used for checkpoint selection and early stopping in Phase 5.2C. These metrics do not represent independent held-out test-set generalization. Public test.csv remains excluded.",
+  "calibration_status": "not_calibrated",
+  "checkpoint_audit": {
+    "checkpoint_dir": "backend/storage/models/biomedical/bionli/biomedbert-bionli",
+    "files": {
+      "model.safetensors": {
+        "size_bytes": 437958648,
+        "sha256": "4a9fdcc81e70428e3919f9d25c2b19f27246cea1418b717658214a28dab67bd4",
+        "verified": true
+      },
+      "config.json": {
+        "size_bytes": 811,
+        "sha256": "72aa76dc56cb1813a6acc686f844d24c3c98b61ceb3678b43aac58b9b77088f3",
+        "verified": true
+      },
+      "tokenizer.json": {
+        "size_bytes": 706024,
+        "sha256": "9355eae89d401cee6b1f7c9acaf4791191e3b22c918e5f616b6baea13b66e748",
+        "verified": true
+      },
+      "tokenizer_config.json": {
+        "size_bytes": 1350,
+        "sha256": "f8ce43799207aeb3610bf551af3548c3e854f0e7b327982ddb642acc0d3fe6f4",
+        "verified": true
+      },
+      "vocab.txt": {
+        "size_bytes": 226150,
+        "sha256": "79489a52be45e6fa033521e8ce8e4f62aedc0a742ee2aa6fc04667e5b0b1454d",
+        "verified": true
+      },
+      "special_tokens_map.json": {
+        "size_bytes": 132,
+        "sha256": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6",
+        "verified": true
+      },
+      "training_meta.json": {
+        "size_bytes": 2981,
+        "sha256": "bfe3838b1557618723a9c2a2da8e13569565da99449ffde74a469f5b0fc3a6bf",
+        "verified": true
+      }
+    },
+    "config": {
+      "architectures": [
+        "BertForSequenceClassification"
+      ],
+      "num_labels": 2,
+      "id2label": {
+        "0": "INCONSISTENT",
+        "1": "CONSISTENT"
+      },
+      "label2id": {
+        "CONSISTENT": 1,
+        "INCONSISTENT": 0
+      },
+      "max_position_embeddings": 512,
+      "vocab_size": 30522,
+      "transformers_version": "4.57.6"
+    },
+    "training_meta": {
+      "model_id": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+      "saved_epoch": 3,
+      "metrics": {
+        "epoch": 3,
+        "train_loss": 0.2683,
+        "dev_loss": 0.3229,
+        "epoch_duration_seconds": 395.36,
+        "macro_f1": 0.8365,
+        "balanced_accuracy": 0.8859,
+        "accuracy": 0.873,
+        "mcc": 0.6933,
+        "roc_auc": 0.9487,
+        "pr_auc": 0.822,
+        "confusion_matrix": [
+          [
+            8617,
+            1369
+          ],
+          [
+            257,
+            2563
+          ]
+        ],
+        "per_class": {
+          "inconsistent_0": {
+            "precision": 0.971,
+            "recall": 0.8629,
+            "f1": 0.9138,
+            "support": 9986
+          },
+          "consistent_1": {
+            "precision": 0.6518,
+            "recall": 0.9089,
+            "f1": 0.7592,
+            "support": 2820
+          }
+        },
+        "subgroups": {
+          "LPR": {
+            "support": 403,
+            "correct": 272,
+            "accuracy_pct": 67.49,
+            "ground_truth_label": 0
+          },
+          "SEN": {
+            "support": 2820,
+            "correct": 2533,
+            "accuracy_pct": 89.82,
+            "ground_truth_label": 0
+          },
+          "SEP": {
+            "support": 2820,
+            "correct": 2601,
+            "accuracy_pct": 92.23,
+            "ground_truth_label": 0
+          },
+          "SRE": {
+            "support": 26,
+            "correct": 11,
+            "accuracy_pct": 42.31,
+            "ground_truth_label": 0
+          },
+          "SREO": {
+            "support": 2346,
+            "correct": 2192,
+            "accuracy_pct": 93.44,
+            "ground_truth_label": 0
+          },
+          "generation": {
+            "support": 38,
+            "correct": 17,
+            "accuracy_pct": 44.74,
+            "ground_truth_label": 0
+          },
+          "generation_nd": {
+            "support": 27,
+            "correct": 20,
+            "accuracy_pct": 74.07,
+            "ground_truth_label": 0
+          },
+          "generation_nd_SEN": {
+            "support": 74,
+            "correct": 55,
+            "accuracy_pct": 74.32,
+            "ground_truth_label": 0
+          },
+          "generation_nd_SRE": {
+            "support": 2,
+            "correct": 2,
+            "accuracy_pct": 100.0,
+            "ground_truth_label": 0
+          },
+          "negToPos": {
+            "support": 90,
+            "correct": 16,
+            "accuracy_pct": 17.78,
+            "ground_truth_label": 0
+          },
+          "pos": {
+            "support": 2820,
+            "correct": 2563,
+            "accuracy_pct": 90.89,
+            "ground_truth_label": 1
+          },
+          "posToNeg": {
+            "support": 985,
+            "correct": 691,
+            "accuracy_pct": 70.15,
+            "ground_truth_label": 0
+          },
+          "swap_number": {
+            "support": 355,
+            "correct": 207,
+            "accuracy_pct": 58.31,
+            "ground_truth_label": 0
+          }
+        }
+      },
+      "id2label": {
+        "0": "INCONSISTENT",
+        "1": "CONSISTENT"
+      },
+      "label2id": {
+        "INCONSISTENT": 0,
+        "CONSISTENT": 1
+      },
+      "max_length": 512,
+      "saved_at": "2026-11-24T19:52:40Z",
+      "status": "uncalibrated_probabilities"
+    },
+    "manifest_cross_check": {
+      "checked": true,
+      "manifest_path": "backend/research/dataset_reports/bionli_phase5_2c_training_manifest.json",
+      "base_model": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+      "saved_epoch": 3,
+      "manifest_best_epoch": 3,
+      "train_count": 5544,
+      "dev_count": 12806
+    },
+    "integrity_status": "verified"
+  },
+  "dataset_provenance": {
+    "prepared_jsonl_path": "backend/data/processed/verification/biomedical/bionli/phase5_2c_max512/dev_prepared_max512.jsonl",
+    "prepared_jsonl_sha256": "29f7d7de1e7a5f0c46717d6f622ba65f5f432cfaacb25479a80d4d82f4c05036",
+    "raw_csv_path": "backend/data/raw/verification/biomedical/bionli/official_data/balanced/dev_balanced.csv",
+    "evaluation_split": "dev_balanced (post-selection)",
+    "record_count": 12806,
+    "consistent_1_count": 2820,
+    "inconsistent_0_count": 9986,
+    "public_test_csv_excluded": true,
+    "metadata_excluded_from_model_inputs": [
+      "ori_conclusion",
+      "label_cat",
+      "pmid"
+    ]
+  },
+  "gpu_and_performance_audit": {
+    "pytorch_version": "2.5.1+cu121",
+    "cuda_available": true,
+    "cuda_version": "12.1",
+    "gpu_model": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "device_used": "cuda:0",
+    "fp16_autocast": true,
+    "inference_batch_size": 8,
+    "total_inference_duration_seconds": 95.64,
+    "average_latency_ms_per_example": 7.4683,
+    "peak_pytorch_allocated_mb": 711.98,
+    "peak_pytorch_reserved_mb": 758.0,
+    "nvidia_smi": {
+      "gpu_summary": "NVIDIA GeForce RTX 4050 Laptop GPU, 581.32, 6141, 1973, 3949",
+      "compute_processes": [
+        "19792, [Insufficient Permissions], [N/A]",
+        "15976, [Insufficient Permissions], [N/A]",
+        "25928, [Insufficient Permissions], [N/A]",
+        "29088, [Insufficient Permissions], [N/A]",
+        "29724, [Insufficient Permissions], [N/A]",
+        "20340, [Insufficient Permissions], [N/A]",
+        "13284, [Insufficient Permissions], [N/A]",
+        "8184, [Insufficient Permissions], [N/A]",
+        "15456, [Insufficient Permissions], [N/A]",
+        "16496, [Insufficient Permissions], [N/A]",
+        "3476, [Insufficient Permissions], [N/A]",
+        "18164, [Insufficient Permissions], [N/A]",
+        "31436, [Insufficient Permissions], [N/A]",
+        "26268, [Insufficient Permissions], [N/A]",
+        "17796, [Insufficient Permissions], [N/A]",
+        "31060, [Insufficient Permissions], [N/A]",
+        "16888, [Insufficient Permissions], [N/A]",
+        "19892, [Insufficient Permissions], [N/A]",
+        "33344, [Insufficient Permissions], [N/A]",
+        "1124, [Insufficient Permissions], [N/A]",
+        "16832, [Insufficient Permissions], [N/A]",
+        "17940, [Insufficient Permissions], [N/A]",
+        "28804, [Insufficient Permissions], [N/A]",
+        "29456, [Insufficient Permissions], [N/A]",
+        "16556, [Insufficient Permissions], [N/A]",
+        "17672, [Insufficient Permissions], [N/A]",
+        "18028, C:\\Users\\Krishna Nariya\\AppData\\Local\\Programs\\Python\\Python312\\python.exe, [N/A]"
+      ]
+    }
+  },
+  "biomedbert_metrics": {
+    "positive_class": "CONSISTENT (1)",
+    "negative_class": "INCONSISTENT (0)",
+    "decision_rule": "argmax",
+    "calibration_status": "not_calibrated",
+    "total_examples": 12806,
+    "accuracy": 0.873,
+    "balanced_accuracy": 0.8859,
+    "macro_precision": 0.8114,
+    "macro_recall": 0.8859,
+    "macro_f1": 0.8365,
+    "sensitivity_consistent_recall": 0.9089,
+    "specificity_inconsistent_recall": 0.8629,
+    "mcc": 0.6933,
+    "roc_auc": 0.9487,
+    "average_precision_pr_auc": 0.8226,
+    "confusion_matrix": {
+      "matrix": [
+        [
+          8617,
+          1369
+        ],
+        [
+          257,
+          2563
+        ]
+      ],
+      "tn": 8617,
+      "fp": 1369,
+      "fn": 257,
+      "tp": 2563
+    },
+    "per_class": {
+      "inconsistent_0": {
+        "precision": 0.971,
+        "recall": 0.8629,
+        "f1": 0.9138,
+        "support": 9986
+      },
+      "consistent_1": {
+        "precision": 0.6518,
+        "recall": 0.9089,
+        "f1": 0.7592,
+        "support": 2820
+      }
+    },
+    "pr_curve_samples": [
+      {
+        "threshold": 0.0036,
+        "precision": 0.2202,
+        "recall": 1.0
+      },
+      {
+        "threshold": 0.0056,
+        "precision": 0.3223,
+        "recall": 0.9986
+      },
+      {
+        "threshold": 0.0088,
+        "precision": 0.3881,
+        "recall": 0.9972
+      },
+      {
+        "threshold": 0.0135,
+        "precision": 0.4297,
+        "recall": 0.9936
+      },
+      {
+        "threshold": 0.0187,
+        "precision": 0.4562,
+        "recall": 0.9911
+      },
+      {
+        "threshold": 0.0267,
+        "precision": 0.4833,
+        "recall": 0.9887
+      },
+      {
+        "threshold": 0.0413,
+        "precision": 0.5096,
+        "recall": 0.9833
+      },
+      {
+        "threshold": 0.0654,
+        "precision": 0.5359,
+        "recall": 0.9777
+      },
+      {
+        "threshold": 0.1049,
+        "precision": 0.5603,
+        "recall": 0.966
+      },
+      {
+        "threshold": 0.1718,
+        "precision": 0.585,
+        "recall": 0.9567
+      },
+      {
+        "threshold": 0.2701,
+        "precision": 0.6091,
+        "recall": 0.9433
+      },
+      {
+        "threshold": 0.3891,
+        "precision": 0.6341,
+        "recall": 0.9284
+      },
+      {
+        "threshold": 0.5178,
+        "precision": 0.6538,
+        "recall": 0.9043
+      },
+      {
+        "threshold": 0.6255,
+        "precision": 0.6769,
+        "recall": 0.8798
+      },
+      {
+        "threshold": 0.7231,
+        "precision": 0.6973,
+        "recall": 0.8479
+      },
+      {
+        "threshold": 0.8026,
+        "precision": 0.7161,
+        "recall": 0.806
+      },
+      {
+        "threshold": 0.8573,
+        "precision": 0.739,
+        "recall": 0.7649
+      },
+      {
+        "threshold": 0.8983,
+        "precision": 0.7607,
+        "recall": 0.717
+      },
+      {
+        "threshold": 0.9289,
+        "precision": 0.781,
+        "recall": 0.6564
+      },
+      {
+        "threshold": 0.9493,
+        "precision": 0.8144,
+        "recall": 0.5833
+      },
+      {
+        "threshold": 0.9634,
+        "precision": 0.8493,
+        "recall": 0.4975
+      },
+      {
+        "threshold": 0.9729,
+        "precision": 0.8845,
+        "recall": 0.3855
+      },
+      {
+        "threshold": 0.9795,
+        "precision": 0.9186,
+        "recall": 0.2642
+      },
+      {
+        "threshold": 0.9846,
+        "precision": 0.9499,
+        "recall": 0.1209
+      },
+      {
+        "threshold": 0.9905,
+        "precision": 1.0,
+        "recall": 0.0004
+      }
+    ],
+    "dev_loss": 0.3229
+  },
+  "reconciliation_with_phase5_2c": {
+    "phase5_2c_reported": {
+      "macro_f1": 0.8365,
+      "balanced_accuracy": 0.8859,
+      "accuracy": 0.873,
+      "mcc": 0.6933,
+      "roc_auc": 0.9487,
+      "pr_auc": 0.822,
+      "dev_loss": 0.3229,
+      "confusion_matrix": [
+        [
+          8617,
+          1369
+        ],
+        [
+          257,
+          2563
+        ]
+      ]
+    },
+    "phase5_2d_recomputed": {
+      "macro_f1": 0.8365,
+      "balanced_accuracy": 0.8859,
+      "accuracy": 0.873,
+      "mcc": 0.6933,
+      "roc_auc": 0.9487,
+      "pr_auc": 0.8226,
+      "dev_loss": 0.3229,
+      "confusion_matrix": [
+        [
+          8617,
+          1369
+        ],
+        [
+          257,
+          2563
+        ]
+      ]
+    },
+    "exact_confusion_matrix_match": true,
+    "deltas": {
+      "macro_f1_diff": 0.0,
+      "balanced_accuracy_diff": 0.0,
+      "accuracy_diff": 0.0,
+      "dev_loss_diff": 0.0
+    }
+  },
+  "majority_baseline_metrics": {
+    "baseline_name": "Majority-Class Baseline (Always INCONSISTENT=0)",
+    "predicted_class": "INCONSISTENT (0)",
+    "total_examples": 12806,
+    "accuracy": 0.7798,
+    "balanced_accuracy": 0.5,
+    "macro_precision": 0.3899,
+    "macro_recall": 0.5,
+    "macro_f1": 0.4381,
+    "mcc": 0.0,
+    "confusion_matrix": {
+      "matrix": [
+        [
+          9986,
+          0
+        ],
+        [
+          2820,
+          0
+        ]
+      ],
+      "tn": 9986,
+      "fp": 0,
+      "fn": 2820,
+      "tp": 0
+    },
+    "per_class": {
+      "inconsistent_0": {
+        "precision": 0.7798,
+        "recall": 1.0,
+        "f1": 0.8763,
+        "support": 9986
+      },
+      "consistent_1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2820
+      }
+    }
+  },
+  "heuristic_verifier_comparison": {
+    "model_name": "Evidentara-BioMechanistic-Verifier",
+    "calibration_status": "not_calibrated",
+    "mapping_policy": {
+      "entailment": "CONSISTENT (1)",
+      "contradiction": "INCONSISTENT (0)",
+      "neutral_or_non_evaluated": "ABSTENTION (excluded from binary error; tracked via coverage)"
+    },
+    "total_examples": 12806,
+    "evaluated_predictions": 8635,
+    "abstentions": 4171,
+    "coverage": 0.6743,
+    "coverage_pct": 67.43,
+    "raw_canonical_label_counts": {
+      "entailment": 6014,
+      "neutral": 4171,
+      "contradiction": 2621
+    },
+    "raw_status_counts": {
+      "evaluated": 12806
+    },
+    "abstention_by_true_label": {
+      "inconsistent_0": 3430,
+      "consistent_1": 741
+    },
+    "abstention_by_category": {
+      "LPR": 87,
+      "SEN": 741,
+      "SEP": 741,
+      "SRE": 1,
+      "SREO": 1338,
+      "generation": 1,
+      "generation_nd": 1,
+      "generation_nd_SEN": 5,
+      "negToPos": 30,
+      "pos": 741,
+      "posToNeg": 297,
+      "swap_number": 188
+    },
+    "covered_by_category": {
+      "LPR": {
+        "covered": 316,
+        "correct": 117,
+        "incorrect": 199
+      },
+      "SEN": {
+        "covered": 2079,
+        "correct": 607,
+        "incorrect": 1472
+      },
+      "SEP": {
+        "covered": 2079,
+        "correct": 607,
+        "incorrect": 1472
+      },
+      "SRE": {
+        "covered": 25,
+        "correct": 10,
+        "incorrect": 15
+      },
+      "SREO": {
+        "covered": 1008,
+        "correct": 380,
+        "incorrect": 628
+      },
+      "generation": {
+        "covered": 37,
+        "correct": 12,
+        "incorrect": 25
+      },
+      "generation_nd": {
+        "covered": 26,
+        "correct": 10,
+        "incorrect": 16
+      },
+      "generation_nd_SEN": {
+        "covered": 69,
+        "correct": 26,
+        "incorrect": 43
+      },
+      "generation_nd_SRE": {
+        "covered": 2,
+        "correct": 0,
+        "incorrect": 2
+      },
+      "negToPos": {
+        "covered": 60,
+        "correct": 23,
+        "incorrect": 37
+      },
+      "pos": {
+        "covered": 2079,
+        "correct": 1472,
+        "incorrect": 607
+      },
+      "posToNeg": {
+        "covered": 688,
+        "correct": 137,
+        "incorrect": 551
+      },
+      "swap_number": {
+        "covered": 167,
+        "correct": 85,
+        "incorrect": 82
+      }
+    },
+    "covered_metrics": {
+      "selective_accuracy": 0.4037,
+      "selective_balanced_accuracy": 0.5076,
+      "selective_macro_precision": 0.5066,
+      "selective_macro_recall": 0.5076,
+      "selective_macro_f1": 0.4013,
+      "correct_count": 3486,
+      "error_count": 5149,
+      "confusion_matrix_covered": {
+        "matrix": [
+          [
+            2014,
+            4542
+          ],
+          [
+            607,
+            1472
+          ]
+        ],
+        "tn": 2014,
+        "fp": 4542,
+        "fn": 607,
+        "tp": 1472
+      },
+      "per_class_covered": {
+        "inconsistent_0": {
+          "precision": 0.7684,
+          "recall": 0.3072,
+          "f1": 0.4389,
+          "support": 6556
+        },
+        "consistent_1": {
+          "precision": 0.2448,
+          "recall": 0.708,
+          "f1": 0.3638,
+          "support": 2079
+        }
+      },
+      "effective_full_dataset_accuracy_with_abstention_as_error": 0.2722,
+      "effective_full_dataset_recall_inconsistent_0": 0.2017,
+      "effective_full_dataset_recall_consistent_1": 0.522
+    },
+    "evaluation_duration_seconds": 4.99
+  },
+  "perturbation_subgroups": {
+    "SEN": {
+      "support": 2820,
+      "ground_truth_label": 0,
+      "ground_truth_name": "INCONSISTENT",
+      "correct": 2533,
+      "incorrect": 287,
+      "accuracy": 0.8982,
+      "accuracy_pct": 89.82,
+      "recall": 0.8982,
+      "precision": null,
+      "f1": null,
+      "precision_note": "Subgroup contains only negative examples (ground_truth=0); global class-0 precision is shared across 8874 negative predictions.",
+      "exploratory_small_sample": false
+    },
+    "SEP": {
+      "support": 2820,
+      "ground_truth_label": 0,
+      "ground_truth_name": "INCONSISTENT",
+      "correct": 2601,
+      "incorrect": 219,
+      "accuracy": 0.9223,
+      "accuracy_pct": 92.23,
+      "recall": 0.9223,
+      "precision": null,
+      "f1": null,
+      "precision_note": "Subgroup contains only negative examples (ground_truth=0); global class-0 precision is shared across 8874 negative predictions.",
+      "exploratory_small_sample": false
+    },
+    "pos": {
+      "support": 2820,
+      "ground_truth_label": 1,
+      "ground_truth_name": "CONSISTENT",
+      "correct": 2563,
+      "incorrect": 257,
+      "accuracy": 0.9089,
+      "accuracy_pct": 90.89,
+      "recall": 0.9089,
+      "precision": 0.6518,
+      "f1": 0.7592,
+      "precision_note": "Exact binary class-1 (CONSISTENT) precision across full dev set.",
+      "exploratory_small_sample": false
+    },
+    "SREO": {
+      "support": 2346,
+      "ground_truth_label": 0,
+      "ground_truth_name": "INCONSISTENT",
+      "correct": 2192,
+      "incorrect": 154,
+      "accuracy": 0.9344,
+      "accuracy_pct": 93.44,
+      "recall": 0.9344,
+      "precision": null,
+      "f1": null,
+      "precision_note": "Subgroup contains only negative examples (ground_truth=0); global class-0 precision is shared across 8874 negative predictions.",
+      "exploratory_small_sample": false
+    },
+    "posToNeg": {
+      "support": 985,
+      "ground_truth_label": 0,
+      "ground_truth_name": "INCONSISTENT",
+      "correct": 691,
+      "incorrect": 294,
+      "accuracy": 0.7015,
+      "accuracy_pct": 70.15,
+      "recall": 0.7015,
+      "precision": null,
+      "f1": null,
+      "precision_note": "Subgroup contains only negative examples (ground_truth=0); global class-0 precision is shared across 8874 negative predictions.",
+      "exploratory_small_sample": false
+    },
+    "LPR": {
+      "support": 403,
+      "ground_truth_label": 0,
+      "ground_truth_name": "INCONSISTENT",
+      "correct": 272,
+      "incorrect": 131,
+      "accuracy": 0.6749,
+      "accuracy_pct": 67.49,
+      "recall": 0.6749,
+      "precision": null,
+      "f1": null,
+      "precision_note": "Subgroup contains only negative examples (ground_truth=0); global class-0 precision is shared across 8874 negative predictions.",
+      "exploratory_small_sample": false
+    },
+    "swap_number": {
+      "support": 355,
+      "ground_truth_label": 0,
+      "ground_truth_name": "INCONSISTENT",
+      "correct": 207,
+      "incorrect": 148,
+      "accuracy": 0.5831,
+      "accuracy_pct": 58.31,
+      "recall": 0.5831,
+      "precision": null,
+      "f1": null,
+      "precision_note": "Subgroup contains only negative examples (ground_truth=0); global class-0 precision is shared across 8874 negative predictions.",
+      "exploratory_small_sample": false
+    },
+    "negToPos": {
+      "support": 90,
+      "ground_truth_label": 0,
+      "ground_truth_name": "INCONSISTENT",
+      "correct": 16,
+      "incorrect": 74,
+      "accuracy": 0.1778,
+      "accuracy_pct": 17.78,
+      "recall": 0.1778,
+      "precision": null,
+      "f1": null,
+      "precision_note": "Subgroup contains only negative examples (ground_truth=0); global class-0 precision is shared across 8874 negative predictions.",
+      "exploratory_small_sample": true
+    },
+    "generation_nd_SEN": {
+      "support": 74,
+      "ground_truth_label": 0,
+      "ground_truth_name": "INCONSISTENT",
+      "correct": 55,
+      "incorrect": 19,
+      "accuracy": 0.7432,
+      "accuracy_pct": 74.32,
+      "recall": 0.7432,
+      "precision": null,
+      "f1": null,
+      "precision_note": "Subgroup contains only negative examples (ground_truth=0); global class-0 precision is shared across 8874 negative predictions.",
+      "exploratory_small_sample": true
+    },
+    "generation": {
+      "support": 38,
+      "ground_truth_label": 0,
+      "ground_truth_name": "INCONSISTENT",
+      "correct": 17,
+      "incorrect": 21,
+      "accuracy": 0.4474,
+      "accuracy_pct": 44.74,
+      "recall": 0.4474,
+      "precision": null,
+      "f1": null,
+      "precision_note": "Subgroup contains only negative examples (ground_truth=0); global class-0 precision is shared across 8874 negative predictions.",
+      "exploratory_small_sample": true
+    },
+    "generation_nd": {
+      "support": 27,
+      "ground_truth_label": 0,
+      "ground_truth_name": "INCONSISTENT",
+      "correct": 20,
+      "incorrect": 7,
+      "accuracy": 0.7407,
+      "accuracy_pct": 74.07,
+      "recall": 0.7407,
+      "precision": null,
+      "f1": null,
+      "precision_note": "Subgroup contains only negative examples (ground_truth=0); global class-0 precision is shared across 8874 negative predictions.",
+      "exploratory_small_sample": true
+    },
+    "SRE": {
+      "support": 26,
+      "ground_truth_label": 0,
+      "ground_truth_name": "INCONSISTENT",
+      "correct": 11,
+      "incorrect": 15,
+      "accuracy": 0.4231,
+      "accuracy_pct": 42.31,
+      "recall": 0.4231,
+      "precision": null,
+      "f1": null,
+      "precision_note": "Subgroup contains only negative examples (ground_truth=0); global class-0 precision is shared across 8874 negative predictions.",
+      "exploratory_small_sample": true
+    },
+    "generation_nd_SRE": {
+      "support": 2,
+      "ground_truth_label": 0,
+      "ground_truth_name": "INCONSISTENT",
+      "correct": 2,
+      "incorrect": 0,
+      "accuracy": 1.0,
+      "accuracy_pct": 100.0,
+      "recall": 1.0,
+      "precision": null,
+      "f1": null,
+      "precision_note": "Subgroup contains only negative examples (ground_truth=0); global class-0 precision is shared across 8874 negative predictions.",
+      "exploratory_small_sample": true
+    }
+  },
+  "statistical_uncertainty": {
+    "method": "PMID-clustered percentile bootstrap",
+    "seed": 42,
+    "n_bootstrap": 1000,
+    "confidence_level": 0.95,
+    "unique_pmids": 2820,
+    "total_observations": 12806,
+    "macro_f1": {
+      "mean": 0.8365,
+      "std": 0.0037,
+      "ci_lower": 0.829,
+      "ci_upper": 0.8436
+    },
+    "balanced_accuracy": {
+      "mean": 0.8858,
+      "std": 0.003,
+      "ci_lower": 0.8798,
+      "ci_upper": 0.8917
+    }
+  },
+  "truncation_error_analysis": {
+    "truncated_count": 398,
+    "truncated_errors": 55,
+    "truncated_error_rate_pct": 13.82,
+    "non_truncated_count": 12408,
+    "non_truncated_errors": 1571,
+    "non_truncated_error_rate_pct": 12.66
+  },
+  "exported_artifacts": {
+    "prediction_results.jsonl": {
+      "path": "backend/research/experiments/results/phase5_2d/prediction_results.jsonl",
+      "records": 12806,
+      "size_bytes": 14767679,
+      "sha256": "76078f661f5ec0dea13112a6691b5bd5d68d7d2f6a4cd70bf9fce999f695db88"
+    },
+    "false_positives.jsonl": {
+      "path": "backend/research/experiments/results/phase5_2d/false_positives.jsonl",
+      "records": 1369,
+      "size_bytes": 1624825,
+      "sha256": "9b6a4e319b06d5672b3acfccd1776a7ba117e3135f77afae58d749548e584226"
+    },
+    "false_negatives.jsonl": {
+      "path": "backend/research/experiments/results/phase5_2d/false_negatives.jsonl",
+      "records": 257,
+      "size_bytes": 288952,
+      "sha256": "d12d44db09325c3d4aff0a3b46a503c99be54c246181e53c58c3ba3cc4dc231b"
+    },
+    "correct_predictions_sample.jsonl": {
+      "path": "backend/research/experiments/results/phase5_2d/correct_predictions_sample.jsonl",
+      "records": 226,
+      "size_bytes": 255129,
+      "sha256": "4a01cdb4fbc1d00c57a5445608cffd7ba7626b39eeb63b53b5132f0a4b1bdfd0"
+    }
+  }
+}

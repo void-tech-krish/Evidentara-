@@ -1,0 +1,26 @@
+{
+  "phase": "5.4",
+  "status": "not_estimable_blocked_preflight",
+  "guideline_version": "1.0.0",
+  "label_order": [
+    "DIRECT_SUPPORT",
+    "PARTIAL_SUPPORT",
+    "NO_DIRECT_SUPPORT",
+    "DIRECT_CONFLICT",
+    "CANNOT_DETERMINE"
+  ],
+  "n_pairs_evaluated": 0,
+  "raw_agreement": null,
+  "cohen_kappa": null,
+  "confusion_matrix": null,
+  "blockers": [
+    "BIO_REVIEWER_A qualification records not verified (qualification_verified=false or missing credentials/COI/confidentiality).",
+    "BIO_REVIEWER_B qualification records not verified (qualification_verified=false or missing credentials/COI/confidentiality).",
+    "No submitted Reviewer A file archived in raw_submissions/reviewer_A/.",
+    "No submitted Reviewer B file archived in raw_submissions/reviewer_B/.",
+    "Reviewer A completed valid annotations = 0 / 200 (200 pending).",
+    "Reviewer B completed valid annotations = 0 / 200 (200 pending).",
+    "Collection manifest reports human_annotation_status='pending_human_annotation', expected 'completed'.",
+    "Common completed unique pair_ids = 0 / 200."
+  ]
+}

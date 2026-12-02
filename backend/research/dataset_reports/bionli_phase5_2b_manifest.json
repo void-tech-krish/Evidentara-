@@ -1,0 +1,117 @@
+{
+  "phase": "5.2B",
+  "dataset_name": "BioNLI (Biomedical Natural Language Inference) - Preprocessed Splits",
+  "timestamp": "2026-11-24T17:55:48.093680+00:00",
+  "source_files": {
+    "train_csv": "backend/data/raw/verification/biomedical/bionli/official_data/balanced/train_balanced.csv",
+    "dev_csv": "backend/data/raw/verification/biomedical/bionli/official_data/balanced/dev_balanced.csv"
+  },
+  "prepared_files": {
+    "train_prepared_jsonl": {
+      "path": "backend/data/processed/verification/biomedical/bionli/train_prepared.jsonl",
+      "size_bytes": 16984221,
+      "sha256": "e3b0976dfaf3922223e66a89704f82c226eead6bab4d7b97efddc428a1e652cc",
+      "record_count": 5544,
+      "positive_count": 2790,
+      "negative_count": 2754,
+      "perturbation_distribution": {
+        "pos": 2790,
+        "generation_nd_SEN": 522,
+        "SEP": 452,
+        "SEN": 413,
+        "SREO": 335,
+        "LPR": 311,
+        "swap_number": 256,
+        "generation": 162,
+        "posToNeg": 151,
+        "SRE": 80,
+        "generation_nd": 57,
+        "negToPos": 8,
+        "generation_nd_SRE": 7
+      }
+    },
+    "dev_prepared_jsonl": {
+      "path": "backend/data/processed/verification/biomedical/bionli/dev_prepared.jsonl",
+      "size_bytes": 39224790,
+      "sha256": "4d1162d86c8bd9bd8945e42bf569234796c0c992376ea874d877566d249fc2e5",
+      "record_count": 12806,
+      "positive_count": 2820,
+      "negative_count": 9986,
+      "perturbation_distribution": {
+        "SEP": 2820,
+        "pos": 2820,
+        "SEN": 2820,
+        "SREO": 2346,
+        "posToNeg": 985,
+        "LPR": 403,
+        "swap_number": 355,
+        "negToPos": 90,
+        "generation_nd_SEN": 74,
+        "generation": 38,
+        "generation_nd": 27,
+        "SRE": 26,
+        "generation_nd_SRE": 2
+      }
+    }
+  },
+  "leakage_audit": {
+    "train_unique_pmids": 5544,
+    "dev_unique_pmids": 2820,
+    "pmid_overlap_count": 0,
+    "pair_overlap_count": 0,
+    "id_overlap_count": 0,
+    "leakage_status": "zero_leakage_verified"
+  },
+  "token_length_profiling": {
+    "tokenizer_model": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+    "vocab_size": 30522,
+    "train_token_stats": {
+      "count": 5544,
+      "mean_length": 323.56,
+      "std_length": 94.37,
+      "median_length": 315.5,
+      "min_length": 72,
+      "max_length": 1227,
+      "p75": 374.0,
+      "p90": 436.0,
+      "p95": 483.84999999999945,
+      "p99": 609.0,
+      "pct_exceeding_256": 77.56,
+      "pct_exceeding_384": 21.75,
+      "pct_exceeding_512": 3.55,
+      "premise_mean_length": 271.27,
+      "hypothesis_mean_length": 49.29
+    },
+    "dev_token_stats": {
+      "count": 12806,
+      "mean_length": 322.38,
+      "std_length": 90.22,
+      "median_length": 316.0,
+      "min_length": 88,
+      "max_length": 840,
+      "p75": 373.0,
+      "p90": 432.5,
+      "p95": 478.0,
+      "p99": 596.8500000000022,
+      "pct_exceeding_256": 77.73,
+      "pct_exceeding_384": 20.7,
+      "pct_exceeding_512": 3.08,
+      "premise_mean_length": 267.81,
+      "hypothesis_mean_length": 51.57
+    },
+    "empirical_recommendation": {
+      "candidate_max_length": 256,
+      "p95_combined": 483.84999999999945,
+      "p99_combined": 609.0,
+      "train_pct_exceeding_256": 77.56,
+      "dev_pct_exceeding_256": 77.73,
+      "recommended_max_length": 512
+    }
+  },
+  "hardware_status": {
+    "pytorch_version": "2.15.0+cpu",
+    "cuda_available": false,
+    "cuda_version": null,
+    "note": "Environment currently has CPU-only PyTorch installed. GPU execution requires PyTorch CUDA wheel in Phase 5.2C."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "guideline_version": "1.0.0",
+  "slot": "B",
+  "reviewer_id": "BIO_REVIEWER_B",
+  "file_path": "E:/MedBioRAG/backend/research/experiments/phase5_3_human_annotation/reviewer_collection/reviewer_B/annotator_B_template.csv",
+  "size_bytes": 246575,
+  "sha256": "af457ff7a926cd3432dc036e8e48263909c3d28c957368fd9a21abf1882d1585",
+  "total_rows": 200,
+  "expected_pair_count": 200,
+  "valid_completed_count": 0,
+  "pending_count": 200,
+  "invalid_row_count": 0,
+  "missing_pair_ids": [],
+  "unexpected_pair_ids": [],
+  "duplicate_pair_ids": [],
+  "prohibited_columns_found": [],
+  "identity_mismatch_errors": [],
+  "row_errors": [],
+  "file_integrity_passed": true,
+  "submission_complete": false,
+  "archived_raw_path": null
+}

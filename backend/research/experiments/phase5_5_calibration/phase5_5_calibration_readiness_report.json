@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "5.5",
+  "phase5_5_implementation_status": "COMPLETED",
+  "generated_at": "2026-11-28T06:38:25.711503+00:00",
+  "calibration_status": "not_calibrated",
+  "calibrated": false,
+  "confidence": null,
+  "calibration_readiness": "CALIBRATION_NOT_READY",
+  "real_calibration_performed": false,
+  "phase5_3_prerequisites": {
+    "human_annotation_status": "pending_human_annotation",
+    "annotations_received_count": 0,
+    "fully_annotated_pairs": 0,
+    "qualified_experts_assigned": false
+  },
+  "phase5_4_prerequisites": {
+    "phase5_4_status": "BLOCKED_PREFLIGHT",
+    "phase5_4_complete": false
+  },
+  "medical_nli_readiness": {
+    "schema_version": "1.0.0",
+    "task_name": "medical_nli",
+    "model_backend": "modernbert_mednli",
+    "model_id": "ygivenx/modernbert-base-mednli",
+    "checkpoint_sha256": "865233d4f74e5039c91b07e17d685384671c11b031d1174a03b1a184791b384f",
+    "namespace": "medical_modernbert_mednli",
+    "readiness_status": "BLOCKED_NO_GOLD_LABELS",
+    "calibration_ready": false,
+    "calibration_status": "not_calibrated",
+    "calibrated": false,
+    "confidence": null,
+    "eligible_counts": {
+      "total_eligible": 0,
+      "calibration_fit": 0,
+      "calibration_eval": 0,
+      "fit_class_distribution": {
+        "entailment": 0,
+        "neutral": 0,
+        "contradiction": 0
+      },
+      "eval_class_distribution": {
+        "entailment": 0,
+        "neutral": 0,
+        "contradiction": 0
+      },
+      "fit_unique_groups": 0,
+      "eval_unique_groups": 0
+    },
+    "policy": {
+      "schema_version": "1.0.0",
+      "task_name": "medical_nli",
+      "model_backend": "modernbert_mednli",
+      "model_id": "ygivenx/modernbert-base-mednli",
+      "checkpoint_sha256": "865233d4f74e5039c91b07e17d685384671c11b031d1174a03b1a184791b384f",
+      "method": "temperature_scaling",
+      "namespace": "medical_modernbert_mednli",
+      "min_fit_samples": 50,
+      "min_eval_samples": 50,
+      "min_per_class_fit": 15,
+      "min_per_class_eval": 15,
+      "num_ece_bins": 10,
+      "allow_synthetic_fit": false
+    },
+    "validation_summary": {
+      "total_input_records": 0,
+      "quarantined_count": 0,
+      "leakage_errors_count": 0,
+      "schema_incompatibilities_count": 0,
+      "duplicate_errors_count": 0,
+      "unadjudicated_errors_count": 0
+    },
+    "blockers": [
+      "Zero eligible human-adjudicated gold calibration records available for medical_nli."
+    ]
+  },
+  "biomedical_nli_readiness": {
+    "schema_version": "1.0.0",
+    "task_name": "biomedical_nli",
+    "model_backend": "bionli_biomedbert",
+    "model_id": "BioNLI-BiomedBERT",
+    "checkpoint_sha256": "4a9fdcc81e70428e3919f9d25c2b19f27246cea1418b717658214a28dab67bd4",
+    "namespace": "biomedical_bionli_biomedbert",
+    "readiness_status": "BLOCKED_NO_GOLD_LABELS",
+    "calibration_ready": false,
+    "calibration_status": "not_calibrated",
+    "calibrated": false,
+    "confidence": null,
+    "eligible_counts": {
+      "total_eligible": 0,
+      "calibration_fit": 0,
+      "calibration_eval": 0,
+      "fit_class_distribution": {
+        "INCONSISTENT": 0,
+        "CONSISTENT": 0
+      },
+      "eval_class_distribution": {
+        "INCONSISTENT": 0,
+        "CONSISTENT": 0
+      },
+      "fit_unique_groups": 0,
+      "eval_unique_groups": 0
+    },
+    "policy": {
+      "schema_version": "1.0.0",
+      "task_name": "biomedical_nli",
+      "model_backend": "bionli_biomedbert",
+      "model_id": "BioNLI-BiomedBERT",
+      "checkpoint_sha256": "4a9fdcc81e70428e3919f9d25c2b19f27246cea1418b717658214a28dab67bd4",
+      "method": "temperature_scaling",
+      "namespace": "biomedical_bionli_biomedbert",
+      "min_fit_samples": 50,
+      "min_eval_samples": 50,
+      "min_per_class_fit": 15,
+      "min_per_class_eval": 15,
+      "num_ece_bins": 10,
+      "allow_synthetic_fit": false
+    },
+    "validation_summary": {
+      "total_input_records": 0,
+      "quarantined_count": 0,
+      "leakage_errors_count": 0,
+      "schema_incompatibilities_count": 0,
+      "duplicate_errors_count": 0,
+      "unadjudicated_errors_count": 0
+    },
+    "blockers": [
+      "Phase 5.3 human_annotation_status='pending_human_annotation' (annotations_received_count=0/400).",
+      "Phase 5.3 qualified_experts_assigned=false (reviewer credentials unverified).",
+      "Phase 5.4 IAA & adjudication status='BLOCKED_PREFLIGHT' (must be completed before calibration).",
+      "Zero eligible human-adjudicated gold calibration records available for biomedical_nli."
+    ]
+  }
+}

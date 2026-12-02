@@ -1,0 +1,35 @@
+{
+  "annotation_guideline_version": "1.0.0",
+  "registry_status": "pending_expert_assignment",
+  "note": "Populate only with verified real human experts prior to Phase 5.4 IAA analysis. Do not claim expert status without credential verification.",
+  "annotators": [
+    {
+      "annotator_id": "ANNOTATOR_A",
+      "academic_qualification": null,
+      "biomedical_subject_expertise": null,
+      "years_relevant_experience": null,
+      "qualification_verified": false,
+      "assigned_date": null,
+      "annotation_guideline_version": "1.0.0"
+    },
+    {
+      "annotator_id": "ANNOTATOR_B",
+      "academic_qualification": null,
+      "biomedical_subject_expertise": null,
+      "years_relevant_experience": null,
+      "qualification_verified": false,
+      "assigned_date": null,
+      "annotation_guideline_version": "1.0.0"
+    },
+    {
+      "annotator_id": "ADJUDICATOR_1",
+      "role": "senior_adjudicator",
+      "academic_qualification": null,
+      "biomedical_subject_expertise": null,
+      "years_relevant_experience": null,
+      "qualification_verified": false,
+      "assigned_date": null,
+      "annotation_guideline_version": "1.0.0"
+    }
+  ]
+}

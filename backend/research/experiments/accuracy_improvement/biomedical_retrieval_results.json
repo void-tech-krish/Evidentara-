@@ -1,0 +1,169 @@
+{
+  "corpus_note": "Full-corpus BioASQ track contains 93 BioASQ snippet chunks; PubMed-only track excludes them strictly.",
+  "evaluated_queries": 8,
+  "v1_vs_v2_hybrid_k60": {
+    "v1_baseline": {
+      "recall@5": 0.4697,
+      "recall@10": 0.5866,
+      "precision@5": 0.8,
+      "precision@10": 0.6125,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.8926
+    },
+    "v2_clean": {
+      "recall@5": 0.4697,
+      "recall@10": 0.5866,
+      "precision@5": 0.8,
+      "precision@10": 0.6125,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.8926
+    }
+  },
+  "rrf_k_ablation_v2": {
+    "rrf_k=20_mult=2": {
+      "recall@5": 0.4697,
+      "recall@10": 0.5866,
+      "precision@5": 0.8,
+      "precision@10": 0.6125,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.8926
+    },
+    "rrf_k=20_mult=4": {
+      "recall@5": 0.4697,
+      "recall@10": 0.5866,
+      "precision@5": 0.8,
+      "precision@10": 0.6125,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.8926
+    },
+    "rrf_k=20_mult=6": {
+      "recall@5": 0.4697,
+      "recall@10": 0.5866,
+      "precision@5": 0.8,
+      "precision@10": 0.6125,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.8926
+    },
+    "rrf_k=40_mult=2": {
+      "recall@5": 0.4697,
+      "recall@10": 0.5866,
+      "precision@5": 0.8,
+      "precision@10": 0.6125,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.8926
+    },
+    "rrf_k=40_mult=4": {
+      "recall@5": 0.4697,
+      "recall@10": 0.5866,
+      "precision@5": 0.8,
+      "precision@10": 0.6125,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.8926
+    },
+    "rrf_k=40_mult=6": {
+      "recall@5": 0.4697,
+      "recall@10": 0.5866,
+      "precision@5": 0.8,
+      "precision@10": 0.6125,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.8926
+    },
+    "rrf_k=60_mult=2": {
+      "recall@5": 0.4697,
+      "recall@10": 0.5866,
+      "precision@5": 0.8,
+      "precision@10": 0.6125,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.8926
+    },
+    "rrf_k=60_mult=4": {
+      "recall@5": 0.4697,
+      "recall@10": 0.5866,
+      "precision@5": 0.8,
+      "precision@10": 0.6125,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.8926
+    },
+    "rrf_k=60_mult=6": {
+      "recall@5": 0.4697,
+      "recall@10": 0.5866,
+      "precision@5": 0.8,
+      "precision@10": 0.6125,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.8926
+    }
+  },
+  "crossencoder_retrieve_k_ablation_v2": {
+    "retrieve_k=10_raw": {
+      "recall@5": 0.4697,
+      "recall@10": 0.5866,
+      "precision@5": 0.8,
+      "precision@10": 0.6125,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.8926
+    },
+    "retrieve_k=10_query_expanded": {
+      "recall@5": 0.4697,
+      "recall@10": 0.5866,
+      "precision@5": 0.8,
+      "precision@10": 0.6125,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.8926
+    },
+    "retrieve_k=20_raw": {
+      "recall@5": 0.4697,
+      "recall@10": 0.601,
+      "precision@5": 0.8,
+      "precision@10": 0.6375,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.9093
+    },
+    "retrieve_k=20_query_expanded": {
+      "recall@5": 0.4697,
+      "recall@10": 0.601,
+      "precision@5": 0.8,
+      "precision@10": 0.6375,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.9093
+    },
+    "retrieve_k=30_raw": {
+      "recall@5": 0.4697,
+      "recall@10": 0.601,
+      "precision@5": 0.8,
+      "precision@10": 0.6375,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.9093
+    },
+    "retrieve_k=30_query_expanded": {
+      "recall@5": 0.4697,
+      "recall@10": 0.601,
+      "precision@5": 0.8,
+      "precision@10": 0.6375,
+      "mrr": 1.0,
+      "ndcg@5": 1.0,
+      "ndcg@10": 0.9093
+    }
+  },
+  "pubmed_only_independent_track": {
+    "status": "0_gt_pmids_in_local_pubmed",
+    "recall@10": 0.0,
+    "mrr": 0.0,
+    "reason": "Local PubMed-NCBI sample (495 abstracts) shares 0 PMIDs with the 116 BioASQ 8B GT PMIDs."
+  }
+}

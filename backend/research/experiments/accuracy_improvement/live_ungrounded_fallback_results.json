@@ -1,0 +1,198 @@
+{
+  "frontend_status_code": 200,
+  "health_status_code": 200,
+  "live_b_dermatophytosis": {
+    "status_code": 200,
+    "provider": "openrouter",
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "fallback_used": true,
+    "prompt_version": "ungrounded-1.0.0",
+    "pipeline_status": "ungrounded_fallback",
+    "retrieval_status": "insufficient_relevant_evidence",
+    "answer_support_status": "not_supported_by_retrieved_evidence",
+    "evidence_verified": false,
+    "calibrated": false,
+    "calibration_status": "not_calibrated",
+    "confidence": null,
+    "citations_count": 0,
+    "cited_source_ids": [],
+    "sources_retrieved_not_used": 5,
+    "sources_cited_count": 0,
+    "claim_statuses": {
+      "not_evaluated": 10
+    },
+    "safety_alert": null,
+    "evidence_coverage": {
+      "relevant_evidence_found": false,
+      "evidence_sufficient": false,
+      "coverage_mode": "ungrounded_fallback",
+      "covered_aspects": [],
+      "missing_aspects": [
+        "dermatophytosis"
+      ],
+      "is_emergency_urgent": false,
+      "emergency_triggers": [],
+      "reason": "Retrieved candidates did not meet clinical/scientific relevance criteria for the query."
+    },
+    "answer_preview": "Dermatophytosis, commonly known as ringworm, is a fungal infection of the skin, hair, or nails. It is typically caused by a group of fungi known as dermatophytes. These fungi thrive on the keratin found in the skin, hair, and nails, leading to various symptoms such as itching, redness, and circular lesions.\n\nIt's essential to note that this informa"
+  },
+  "live_c_snakebite_urgent": {
+    "status_code": 200,
+    "provider": "openrouter",
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "fallback_used": true,
+    "prompt_version": "ungrounded-1.0.0",
+    "pipeline_status": "ungrounded_fallback",
+    "retrieval_status": "insufficient_relevant_evidence",
+    "answer_support_status": "not_supported_by_retrieved_evidence",
+    "evidence_verified": false,
+    "calibrated": false,
+    "calibration_status": "not_calibrated",
+    "confidence": null,
+    "citations_count": 0,
+    "cited_source_ids": [],
+    "sources_retrieved_not_used": 5,
+    "sources_cited_count": 0,
+    "claim_statuses": {
+      "not_evaluated": 15
+    },
+    "safety_alert": {
+      "is_emergency_urgent": true,
+      "triggers": [
+        "snakebite"
+      ],
+      "message": "POTENTIALLY URGENT MEDICAL SITUATION: Do not delay urgent care. If you or someone else may be experiencing a medical emergency (such as snakebite, severe allergic reaction, chest pain, stroke, poisoning, or difficulty breathing), seek immediate emergency medical services."
+    },
+    "evidence_coverage": {
+      "relevant_evidence_found": false,
+      "evidence_sufficient": false,
+      "coverage_mode": "ungrounded_fallback",
+      "covered_aspects": [],
+      "missing_aspects": [
+        "snake",
+        "bites"
+      ],
+      "is_emergency_urgent": true,
+      "emergency_triggers": [
+        "snakebite"
+      ],
+      "reason": "Retrieved candidates did not meet clinical/scientific relevance criteria for the query."
+    },
+    "answer_preview": "**This is a potentially urgent situation. If you suspect you've been bitten by a snake, it's crucial to seek immediate medical attention.**\n\nIn general, snakebites can be serious and may require prompt medical care. I must emphasize that my response is not backed by retrieved Evidentara documents, and it's essential to consult local emergency medica"
+  },
+  "live_d_heart_failure_grounded": {
+    "status_code": 200,
+    "provider": "openrouter",
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "fallback_used": true,
+    "prompt_version": "evidentara-grounded-v1.1",
+    "pipeline_status": "rag_grounded",
+    "retrieval_status": "grounded",
+    "answer_support_status": "grounded",
+    "evidence_verified": false,
+    "calibrated": false,
+    "calibration_status": "not_calibrated",
+    "confidence": null,
+    "citations_count": 4,
+    "cited_source_ids": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "sources_retrieved_not_used": 0,
+    "sources_cited_count": 4,
+    "claim_statuses": {
+      "supported": 5
+    },
+    "safety_alert": null,
+    "evidence_coverage": {
+      "relevant_evidence_found": true,
+      "evidence_sufficient": true,
+      "coverage_mode": "grounded",
+      "covered_aspects": [
+        "heart",
+        "failure"
+      ],
+      "missing_aspects": [],
+      "is_emergency_urgent": false,
+      "emergency_triggers": [],
+      "reason": "Relevant supporting evidence passages were retrieved."
+    },
+    "answer_preview": "The most common symptoms of heart failure include shortness of breath or difficulty breathing, feeling tired, and swelling [S1, S2, S3, S4]. Swelling usually occurs in the ankles, feet, legs, and sometimes in the abdomen [S2, S3, S4]. The swelling is caused by fluid buildup in the body, which can lead to weight gain and frequent urination, as well "
+  },
+  "live_bio_xyz12345_ungrounded": {
+    "status_code": 200,
+    "provider": "openrouter",
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "fallback_used": true,
+    "prompt_version": "ungrounded-1.0.0",
+    "pipeline_status": "ungrounded_fallback",
+    "retrieval_status": "insufficient_relevant_evidence",
+    "answer_support_status": "not_supported_by_retrieved_evidence",
+    "evidence_verified": false,
+    "calibrated": false,
+    "calibration_status": "not_calibrated",
+    "confidence": null,
+    "citations_count": 0,
+    "cited_source_ids": [],
+    "sources_retrieved_not_used": 5,
+    "sources_cited_count": 0,
+    "claim_statuses": {
+      "not_evaluated": 8
+    },
+    "safety_alert": null,
+    "evidence_coverage": {
+      "relevant_evidence_found": false,
+      "evidence_sufficient": false,
+      "coverage_mode": "ungrounded_fallback",
+      "covered_aspects": [],
+      "missing_aspects": [
+        "xyz12345",
+        "protein",
+        "mars",
+        "soil"
+      ],
+      "is_emergency_urgent": false,
+      "emergency_triggers": [],
+      "reason": "Retrieved candidates did not meet clinical/scientific relevance criteria for the query."
+    },
+    "answer_preview": "The question about the role of XYZ12345 protein in Mars soil is highly specific and interdisciplinary, combining aspects of biochemistry, astrobiology, and planetary science. \n\nGenerally, proteins are complex molecules that perform a wide range of functions in living organisms, including catalyzing metabolic reactions, replicating DNA, responding t"
+  },
+  "live_partial_heart_failure_vs_xyz98765": {
+    "status_code": 200,
+    "provider": "openrouter",
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "fallback_used": true,
+    "prompt_version": "ungrounded-1.0.0",
+    "pipeline_status": "ungrounded_fallback",
+    "retrieval_status": "insufficient_relevant_evidence",
+    "answer_support_status": "not_supported_by_retrieved_evidence",
+    "evidence_verified": false,
+    "calibrated": false,
+    "calibration_status": "not_calibrated",
+    "confidence": null,
+    "citations_count": 0,
+    "cited_source_ids": [],
+    "sources_retrieved_not_used": 5,
+    "sources_cited_count": 0,
+    "claim_statuses": {
+      "not_evaluated": 11
+    },
+    "safety_alert": null,
+    "evidence_coverage": {
+      "relevant_evidence_found": false,
+      "evidence_sufficient": false,
+      "coverage_mode": "ungrounded_fallback",
+      "covered_aspects": [],
+      "missing_aspects": [
+        "heart failure",
+        "XYZ98765 syndrome"
+      ],
+      "is_emergency_urgent": false,
+      "emergency_triggers": [],
+      "reason": "Retrieved candidates did not meet clinical/scientific relevance criteria for the query."
+    },
+    "answer_preview": "I must emphasize that the comparison between heart failure and XYZ98765 syndrome is highly uncertain and not supported by any retrieved Evidentara documents. As a result, I can only provide a general educational response based on my pretrained knowledge, which may not be accurate or up-to-date.\n\nHeart failure is a well-known medical condition where "
+  }
+}

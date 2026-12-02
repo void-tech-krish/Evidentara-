@@ -1,0 +1,21 @@
+{
+  "phase": "5.5",
+  "schema_version": "1.0.0",
+  "generated_at": "2026-11-28T06:38:25.711503+00:00",
+  "phase5_5_implementation_status": "COMPLETED",
+  "calibration_status": "not_calibrated",
+  "calibrated": false,
+  "calibration_readiness": "CALIBRATION_NOT_READY",
+  "real_calibration_performed": false,
+  "production_calibration_artifacts_created": 0,
+  "preserved_model_checkpoints": {
+    "medical_modernbert_mednli_safetensors_sha256": "865233d4f74e5039c91b07e17d685384671c11b031d1174a03b1a184791b384f",
+    "biomedical_bionli_biomedbert_safetensors_sha256": "4a9fdcc81e70428e3919f9d25c2b19f27246cea1418b717658214a28dab67bd4"
+  },
+  "artifacts": {
+    "phase5_5_calibration_data_schema.json": "60ad0100678d832ea2d002a4f21c29cc1fdd06b31a4207275ff46247be8b5938",
+    "phase5_5_calibration_import_template.jsonl": "72089adfcc566d344e43670015b2ceb5f89278cb34fc21ce503cc4d7052073ea",
+    "phase5_5_dataset_validation_report.json": "e94592ab75ee23f73b493174bda5bf2ae97a3d493638db0b11827e5ebffddd8a",
+    "phase5_5_calibration_readiness_report.json": "4323058e4246d9b0d89a747d6e4100971e677a3397ef0cb38d16b376e794faef"
+  }
+}

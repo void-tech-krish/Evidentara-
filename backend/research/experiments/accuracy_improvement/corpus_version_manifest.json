@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-01T09:22:52.617310+00:00",
+  "corpus_version": "v2_clean",
+  "raw_files_modified": false,
+  "v1_index_backup_path": "E:\\MedBioRAG\\backend\\storage\\indexes_v1_baseline",
+  "artifacts": {
+    "medical_documents_v2": {
+      "path": "E:\\MedBioRAG\\backend\\data\\processed\\v2_clean\\medical\\medical_documents_v2.jsonl",
+      "sha256": "e43261b66bd5d481c6862e9d234d34b4eedd3b4358553180a4f907042eca7bdc",
+      "count": 15788
+    },
+    "medical_chunks_v2": {
+      "path": "E:\\MedBioRAG\\backend\\data\\processed\\v2_clean\\chunks\\medical_chunks_v2.jsonl",
+      "sha256": "72d538a21d4d45e72fbc37f9d563d99cf82700fa7058ac53a1c0255f52a646f9",
+      "count": 27859
+    },
+    "medical_quarantine_v2": {
+      "path": "E:\\MedBioRAG\\backend\\data\\processed\\v2_clean\\medical\\quarantined_medical_documents_v2.jsonl",
+      "sha256": "2bdc495cfda5555653e7dd0c9b3f3251a8242767025311baa8202a43a695bf0d",
+      "count": 619
+    },
+    "biomedical_documents_v2": {
+      "path": "E:\\MedBioRAG\\backend\\data\\processed\\v2_clean\\biomedical\\biomedical_documents_v2.jsonl",
+      "sha256": "bef2d208712426ef2932517fd4a9cd9e2698d642bd10eb96fe81cf83965e32ea",
+      "count": 582
+    },
+    "biomedical_chunks_v2": {
+      "path": "E:\\MedBioRAG\\backend\\data\\processed\\v2_clean\\chunks\\biomedical_chunks_v2.jsonl",
+      "sha256": "bbd6c4cddfe1f5f92a3efa9e421732057ac92b9a854c3a98ba923f4ab3d434a2",
+      "count": 1302
+    },
+    "biomedical_quarantine_v2": {
+      "path": "E:\\MedBioRAG\\backend\\data\\processed\\v2_clean\\biomedical\\quarantined_biomedical_documents_v2.jsonl",
+      "sha256": "1c8e29599cc8b8eb2cc099bb3a801b92f900a885dc84ad33876a077d0768635d",
+      "count": 6
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "model_id": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+  "saved_epoch": 3,
+  "metrics": {
+    "epoch": 3,
+    "train_loss": 0.2683,
+    "dev_loss": 0.3229,
+    "epoch_duration_seconds": 395.36,
+    "macro_f1": 0.8365,
+    "balanced_accuracy": 0.8859,
+    "accuracy": 0.873,
+    "mcc": 0.6933,
+    "roc_auc": 0.9487,
+    "pr_auc": 0.822,
+    "confusion_matrix": [
+      [
+        8617,
+        1369
+      ],
+      [
+        257,
+        2563
+      ]
+    ],
+    "per_class": {
+      "inconsistent_0": {
+        "precision": 0.971,
+        "recall": 0.8629,
+        "f1": 0.9138,
+        "support": 9986
+      },
+      "consistent_1": {
+        "precision": 0.6518,
+        "recall": 0.9089,
+        "f1": 0.7592,
+        "support": 2820
+      }
+    },
+    "subgroups": {
+      "LPR": {
+        "support": 403,
+        "correct": 272,
+        "accuracy_pct": 67.49,
+        "ground_truth_label": 0
+      },
+      "SEN": {
+        "support": 2820,
+        "correct": 2533,
+        "accuracy_pct": 89.82,
+        "ground_truth_label": 0
+      },
+      "SEP": {
+        "support": 2820,
+        "correct": 2601,
+        "accuracy_pct": 92.23,
+        "ground_truth_label": 0
+      },
+      "SRE": {
+        "support": 26,
+        "correct": 11,
+        "accuracy_pct": 42.31,
+        "ground_truth_label": 0
+      },
+      "SREO": {
+        "support": 2346,
+        "correct": 2192,
+        "accuracy_pct": 93.44,
+        "ground_truth_label": 0
+      },
+      "generation": {
+        "support": 38,
+        "correct": 17,
+        "accuracy_pct": 44.74,
+        "ground_truth_label": 0
+      },
+      "generation_nd": {
+        "support": 27,
+        "correct": 20,
+        "accuracy_pct": 74.07,
+        "ground_truth_label": 0
+      },
+      "generation_nd_SEN": {
+        "support": 74,
+        "correct": 55,
+        "accuracy_pct": 74.32,
+        "ground_truth_label": 0
+      },
+      "generation_nd_SRE": {
+        "support": 2,
+        "correct": 2,
+        "accuracy_pct": 100.0,
+        "ground_truth_label": 0
+      },
+      "negToPos": {
+        "support": 90,
+        "correct": 16,
+        "accuracy_pct": 17.78,
+        "ground_truth_label": 0
+      },
+      "pos": {
+        "support": 2820,
+        "correct": 2563,
+        "accuracy_pct": 90.89,
+        "ground_truth_label": 1
+      },
+      "posToNeg": {
+        "support": 985,
+        "correct": 691,
+        "accuracy_pct": 70.15,
+        "ground_truth_label": 0
+      },
+      "swap_number": {
+        "support": 355,
+        "correct": 207,
+        "accuracy_pct": 58.31,
+        "ground_truth_label": 0
+      }
+    }
+  },
+  "id2label": {
+    "0": "INCONSISTENT",
+    "1": "CONSISTENT"
+  },
+  "label2id": {
+    "INCONSISTENT": 0,
+    "CONSISTENT": 1
+  },
+  "max_length": 512,
+  "saved_at": "2026-11-24T19:52:40Z",
+  "status": "uncalibrated_probabilities"
+}

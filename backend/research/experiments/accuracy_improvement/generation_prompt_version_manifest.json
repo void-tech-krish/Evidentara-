@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-01T09:44:08.425417+00:00",
+  "active_prompt_version": "2.0.0",
+  "prompts": {
+    "MEDICAL_RAG_SYSTEM_PROMPT": {
+      "sha256": "666ab9ab53beb4d4394b5d8c4bd7646e7b464e2ec7334ac47a8e1a241c36d96d",
+      "chars": 1630
+    },
+    "BIOMEDICAL_RAG_SYSTEM_PROMPT": {
+      "sha256": "23c683dd6353c9c9779f78e205f8d5d0fb2832578c4c8a4d011d5c01ac925bd5",
+      "chars": 1474
+    },
+    "MIXED_RAG_SYSTEM_PROMPT": {
+      "sha256": "07bcc0408e19ccf1f663eed161c696051ff57da537a3d6c1d4333ffaf1c74454",
+      "chars": 1152
+    },
+    "build_grounded_user_prompt_sample_sha256": "35444b359c81377089f09686ef78e2943775a75d3d5a7b1fd35f9e58d590655b"
+  },
+  "changes_from_v1": [
+    "Added explicit diagnostic vs treatment vs symptom boundary preservation and qualification/contraindication rules in MEDICAL_RAG_SYSTEM_PROMPT.",
+    "Added molecular directionality, gene/protein symbol fidelity, and experimental context rules in BIOMEDICAL_RAG_SYSTEM_PROMPT.",
+    "Added dynamic comparative & multi-part structure requirements in build_grounded_user_prompt using Step 2 comparative/multipart analyzers.",
+    "Enforced inline citation completeness before sentence periods while rejecting delayed or meta-commentary sentences."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "model_id": "ygivenx/modernbert-base-mednli",
+  "architecture": "ModernBertForSequenceClassification",
+  "base_model": "answerdotai/ModernBERT-base",
+  "task": "natural-language-inference",
+  "dataset": "mednli",
+  "files": {
+    "config.json": {
+      "size_bytes": 2160,
+      "sha256": "f46a95db868d9f4a5ba59134ab6d3e2f035200ba8e7c569a2f132c91b60e85e5"
+    },
+    "model.safetensors": {
+      "size_bytes": 598442860,
+      "sha256": "865233d4f74e5039c91b07e17d685384671c11b031d1174a03b1a184791b384f"
+    },
+    "tokenizer.json": {
+      "size_bytes": 3583497,
+      "sha256": "d6c1ef6188d7a3756440d69a407649c3cbfc85864dc48bc1dbe226a3df65d8ec"
+    },
+    "tokenizer_config.json": {
+      "size_bytes": 351,
+      "sha256": "cbea6a0ec8bf4a66475f458a359223ec17f1ac36b2f5797036a76140daa065de"
+    }
+  }
+}

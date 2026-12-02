@@ -1,0 +1,106 @@
+{
+  "multi_document_qrels_status": {
+    "status": "NOT EVALUATED",
+    "domain": "medical",
+    "corpus": "MedQuAD (NIH Clinical Guidelines)",
+    "chunk_count": 22661,
+    "evaluated_queries": 0,
+    "reason": "MedQuAD QA pairs lack multi-document relevance annotations across the 22,661 clinical corpus chunks. While each question maps to its origin document, exhaustive relevance judgments (qrels) across all other medical documents do not exist in the original NIH MedQuAD release. Reporting synthetic or self-retrieved relevance scores would violate research integrity."
+  },
+  "known_item_origin_validation": {
+    "description": "40 deterministic MedQuAD questions (20 standard + 20 recovered colliding-ID records) mapped to origin document IDs. Strictly labeled known-item origin lookup, NOT multi-document qrels.",
+    "num_queries": 28,
+    "v1_baseline_hybrid_ce_ret20": {
+      "recall@5": 0.7143,
+      "recall@10": 0.7143,
+      "precision@5": 0.1429,
+      "precision@10": 0.0714,
+      "mrr": 0.6964,
+      "ndcg@5": 0.7011,
+      "ndcg@10": 0.7011
+    },
+    "v2_clean_configs": {
+      "bm25_v2": {
+        "recall@5": 0.8929,
+        "recall@10": 0.9286,
+        "precision@5": 0.1786,
+        "precision@10": 0.0929,
+        "mrr": 0.6696,
+        "ndcg@5": 0.722,
+        "ndcg@10": 0.7347
+      },
+      "dense_v2": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.2,
+        "precision@10": 0.1,
+        "mrr": 0.7869,
+        "ndcg@5": 0.8405,
+        "ndcg@10": 0.8405
+      },
+      "hybrid_k60_v2": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.2,
+        "precision@10": 0.1,
+        "mrr": 0.8006,
+        "ndcg@5": 0.8517,
+        "ndcg@10": 0.8517
+      },
+      "hybrid_k20_v2": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.2,
+        "precision@10": 0.1,
+        "mrr": 0.8036,
+        "ndcg@5": 0.8542,
+        "ndcg@10": 0.8542
+      },
+      "hybrid_k40_v2": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.2,
+        "precision@10": 0.1,
+        "mrr": 0.8006,
+        "ndcg@5": 0.8517,
+        "ndcg@10": 0.8517
+      },
+      "hybrid_k60_ce_ret10_v2": {
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "precision@5": 0.2,
+        "precision@10": 0.1,
+        "mrr": 0.894,
+        "ndcg@5": 0.9207,
+        "ndcg@10": 0.9207
+      },
+      "hybrid_k60_ce_ret20_v2": {
+        "recall@5": 0.9643,
+        "recall@10": 1.0,
+        "precision@5": 0.1929,
+        "precision@10": 0.1,
+        "mrr": 0.8929,
+        "ndcg@5": 0.9069,
+        "ndcg@10": 0.9196
+      },
+      "hybrid_k60_ce_ret30_v2": {
+        "recall@5": 0.9643,
+        "recall@10": 1.0,
+        "precision@5": 0.1929,
+        "precision@10": 0.1,
+        "mrr": 0.8929,
+        "ndcg@5": 0.9069,
+        "ndcg@10": 0.9196
+      },
+      "hybrid_k60_ce_ret20_qexp_v2": {
+        "recall@5": 0.9643,
+        "recall@10": 1.0,
+        "precision@5": 0.1929,
+        "precision@10": 0.1,
+        "mrr": 0.8929,
+        "ndcg@5": 0.9069,
+        "ndcg@10": 0.9196
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "checksums.json": "971e37184e06b85bfa353a25710bd20e16a69f9daa52a7b684ab9be7f4f24b9e",
+  "config.json": "72aa76dc56cb1813a6acc686f844d24c3c98b61ceb3678b43aac58b9b77088f3",
+  "model.safetensors": "4a9fdcc81e70428e3919f9d25c2b19f27246cea1418b717658214a28dab67bd4",
+  "special_tokens_map.json": "3c3507f36dff57bce437223db3b3081d1e2b52ec3e56ee55438193ecb2c94dd6",
+  "tokenizer.json": "9355eae89d401cee6b1f7c9acaf4791191e3b22c918e5f616b6baea13b66e748",
+  "tokenizer_config.json": "f8ce43799207aeb3610bf551af3548c3e854f0e7b327982ddb642acc0d3fe6f4",
+  "training_meta.json": "bfe3838b1557618723a9c2a2da8e13569565da99449ffde74a469f5b0fc3a6bf",
+  "vocab.txt": "79489a52be45e6fa033521e8ce8e4f62aedc0a742ee2aa6fc04667e5b0b1454d"
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidentara Phase 5.3 Human Expert Annotation Record",
+  "version": "1.0.0",
+  "type": "object",
+  "required": [
+    "pair_id",
+    "annotator_id",
+    "annotation_guideline_version",
+    "primary_label",
+    "evidence_support",
+    "rationale",
+    "supporting_quote",
+    "conflicting_quote",
+    "uncertainty_reason",
+    "annotated_at",
+    "review_status"
+  ],
+  "properties": {
+    "pair_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "annotator_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "annotation_guideline_version": {
+      "const": "1.0.0"
+    },
+    "primary_label": {
+      "type": "string",
+      "enum": [
+        "CONSISTENT",
+        "INCONSISTENT",
+        "INSUFFICIENT",
+        "MIXED",
+        "UNASSESSABLE"
+      ]
+    },
+    "evidence_support": {
+      "type": "string",
+      "enum": [
+        "DIRECT_SUPPORT",
+        "PARTIAL_SUPPORT",
+        "NO_DIRECT_SUPPORT",
+        "DIRECT_CONFLICT",
+        "CANNOT_DETERMINE"
+      ]
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 10
+    },
+    "supporting_quote": {
+      "type": "string"
+    },
+    "conflicting_quote": {
+      "type": "string"
+    },
+    "uncertainty_reason": {
+      "type": "string"
+    },
+    "annotated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "completed",
+        "needs_adjudication",
+        "flagged"
+      ]
+    }
+  },
+  "binary_evaluation_mapping_spec": {
+    "CONSISTENT": "CONSISTENT",
+    "INCONSISTENT": "INCONSISTENT",
+    "INSUFFICIENT": "RETAIN_SEPARATE_EXCLUDE_FROM_BINARY",
+    "MIXED": "RETAIN_SEPARATE_EXCLUDE_FROM_BINARY",
+    "UNASSESSABLE": "RETAIN_SEPARATE_EXCLUDE_FROM_BINARY"
+  }
+}

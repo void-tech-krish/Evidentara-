@@ -1,0 +1,280 @@
+{
+  "schema_version": "1.0.0",
+  "phase": "step_0_baseline",
+  "generated_at_utc": "2026-12-01T08:54:51.458099+00:00",
+  "duration_seconds": 110.87,
+  "architecture_audit": {
+    "medical_pipeline": "MedicalPipeline (BM25 + FAISS MiniLM-L6-v2 + RRF k=60 + ms-marco-MiniLM-L-6-v2 + comparative decomposition + evidence selector)",
+    "biomedical_pipeline": "BiomedicalPipeline (BM25 + FAISS MiniLM-L6-v2 + RRF k=60 + ncbi/MedCPT-Cross-Encoder + evidence selector)",
+    "mixed_pipeline": "MixedPipeline (parallel domain-isolated pipelines + interleaved evidence + dual verification routing)",
+    "llm_providers_supported": [
+      "gemini",
+      "groq",
+      "openrouter",
+      "zai",
+      "cohere",
+      "cloudflare",
+      "nvidia"
+    ],
+    "llm_providers_configured": [
+      "gemini",
+      "groq",
+      "openrouter",
+      "zai",
+      "cohere",
+      "nvidia"
+    ],
+    "primary_provider": "gemini",
+    "fallback_order": [
+      "groq",
+      "openrouter",
+      "zai",
+      "cohere",
+      "cloudflare",
+      "nvidia"
+    ],
+    "verification_architecture": {
+      "evidence_meta_filter": "Rule-based evidence-coverage vs factual claim separation -> NOT_EVALUATED",
+      "medical_nli": "ModernBERT-MedNLI (3-class: entailment, neutral, contradiction), CPU",
+      "biomedical_nli": "BioNLI-BiomedBERT (binary: 0=INCONSISTENT, 1=CONSISTENT), CPU + Phase 5.2F 6-category applicability & parent aggregation",
+      "calibration_policy": {
+        "calibrated": false,
+        "calibration_status": "not_calibrated",
+        "confidence": null
+      }
+    }
+  },
+  "retrieval_baseline": {
+    "medical": {
+      "status": "NOT EVALUATED",
+      "domain": "medical",
+      "corpus": "MedQuAD (NIH Clinical Guidelines)",
+      "chunk_count": 22661,
+      "evaluated_queries": 0,
+      "reason": "MedQuAD QA pairs lack multi-document relevance annotations across the 22,661 clinical corpus chunks. While each question maps to its origin document, exhaustive relevance judgments (qrels) across all other medical documents do not exist in the original NIH MedQuAD release. Reporting synthetic or self-retrieved relevance scores would violate research integrity."
+    },
+    "medical_comparative_probes": [
+      {
+        "query": "What is the difference between heart failure and cardiac arrest?",
+        "decomposed": true,
+        "detected_entities": [
+          "heart failure",
+          "cardiac arrest"
+        ],
+        "sub_query_count": 4,
+        "evidence_count": 5,
+        "entity1_coverage_passages": 2,
+        "entity2_coverage_passages": 3,
+        "stub_passages_selected": 0,
+        "top_titles": [
+          "Diabetes, Heart Disease, and Stroke: What is (are) Diabetes, Heart Disease, and Stroke?",
+          "Heart Failure: How to diagnose Heart Failure?",
+          "Sudden Cardiac Arrest: What are the treatments for Sudden Cardiac Arrest?",
+          "Sudden Cardiac Arrest: What are the treatments for Sudden Cardiac Arrest?",
+          "Sudden Cardiac Arrest: How to prevent Sudden Cardiac Arrest?"
+        ]
+      },
+      {
+        "query": "Compare type 1 diabetes and type 2 diabetes",
+        "decomposed": true,
+        "detected_entities": [
+          "type 1 diabetes",
+          "type 2 diabetes"
+        ],
+        "sub_query_count": 4,
+        "evidence_count": 5,
+        "entity1_coverage_passages": 4,
+        "entity2_coverage_passages": 3,
+        "stub_passages_selected": 0,
+        "top_titles": [
+          "type 1 diabetes: What is (are) type 1 diabetes?",
+          "type 1 diabetes: What are the genetic changes related to type 1 diabetes?",
+          "Diabetes: What causes Diabetes?",
+          "Am I at Risk for Type 2 Diabetes? Taking Steps to Lower Your Risk of Getting Diabetes: Who is at risk for Am I at Risk for Type 2 Diabetes? Taking Steps to Lower Your Risk of Getting Diabetes??",
+          "Causes of Diabetes: What to do for Causes of Diabetes?"
+        ]
+      },
+      {
+        "query": "How does stroke differ from transient ischemic attack?",
+        "decomposed": true,
+        "detected_entities": [
+          "stroke",
+          "transient ischemic attack"
+        ],
+        "sub_query_count": 4,
+        "evidence_count": 5,
+        "entity1_coverage_passages": 5,
+        "entity2_coverage_passages": 3,
+        "stub_passages_selected": 0,
+        "top_titles": [
+          "Stroke: What is (are) Stroke?",
+          "Stroke: What is (are) Stroke?",
+          "Stroke: What is (are) Stroke?",
+          "Stroke: What are the treatments for Stroke?",
+          "Stroke: What are the symptoms of Stroke?"
+        ]
+      }
+    ],
+    "biomedical_with_bioasq_snippets_NON_INDEPENDENT": {
+      "bm25": {
+        "recall@1": 0.2939,
+        "recall@3": 0.3818,
+        "recall@5": 0.4697,
+        "recall@10": 0.5853,
+        "precision@1": 1.0,
+        "precision@5": 0.8,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "ndcg@10": 0.8914
+      },
+      "dense": {
+        "recall@1": 0.2939,
+        "recall@3": 0.3818,
+        "recall@5": 0.4697,
+        "recall@10": 0.5931,
+        "precision@1": 1.0,
+        "precision@5": 0.8,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "ndcg@10": 0.9013
+      },
+      "hybrid": {
+        "recall@1": 0.2939,
+        "recall@3": 0.3818,
+        "recall@5": 0.4697,
+        "recall@10": 0.5866,
+        "precision@1": 1.0,
+        "precision@5": 0.8,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "ndcg@10": 0.8926
+      }
+    },
+    "biomedical_additional_tracks": {
+      "evaluated_queries": 8,
+      "total_unique_gt_pmids": 116,
+      "gt_pmids_present_in_pubmed_only_corpus": 0,
+      "metrics": {
+        "hybrid_crossencoder_full_corpus_WITH_SNIPPETS": {
+          "recall@5": 0.4697,
+          "recall@10": 0.601,
+          "precision@5": 0.8,
+          "precision@10": 0.6375,
+          "mrr": 1.0,
+          "ndcg@5": 1.0,
+          "ndcg@10": 0.9093
+        },
+        "hybrid_pubmed_only_INDEPENDENT": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "precision@5": 0.0,
+          "precision@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@5": 0.0,
+          "ndcg@10": 0.0
+        },
+        "hybrid_crossencoder_pubmed_only_INDEPENDENT": {
+          "recall@5": 0.0,
+          "recall@10": 0.0,
+          "precision@5": 0.0,
+          "precision@10": 0.0,
+          "mrr": 0.0,
+          "ndcg@5": 0.0,
+          "ndcg@10": 0.0
+        }
+      }
+    }
+  },
+  "nli_baseline": {
+    "biomedical_bionli_dev_balanced_N12806": {
+      "note": "Dev split used for Phase 5.2C checkpoint selection; not an independent held-out test set.",
+      "macro_f1": 0.8365,
+      "balanced_accuracy": 0.8859,
+      "accuracy": 0.873,
+      "mcc": 0.6933,
+      "roc_auc": 0.9487,
+      "pr_auc": 0.822,
+      "confusion_matrix": [
+        [
+          8617,
+          1369
+        ],
+        [
+          257,
+          2563
+        ]
+      ],
+      "weak_subgroups": {
+        "LPR": {
+          "support": 403,
+          "correct": 272,
+          "accuracy_pct": 67.49,
+          "ground_truth_label": 0
+        },
+        "SRE": {
+          "support": 26,
+          "correct": 11,
+          "accuracy_pct": 42.31,
+          "ground_truth_label": 0
+        },
+        "generation": {
+          "support": 38,
+          "correct": 17,
+          "accuracy_pct": 44.74,
+          "ground_truth_label": 0
+        },
+        "generation_nd": {
+          "support": 27,
+          "correct": 20,
+          "accuracy_pct": 74.07,
+          "ground_truth_label": 0
+        },
+        "generation_nd_SEN": {
+          "support": 74,
+          "correct": 55,
+          "accuracy_pct": 74.32,
+          "ground_truth_label": 0
+        },
+        "negToPos": {
+          "support": 90,
+          "correct": 16,
+          "accuracy_pct": 17.78,
+          "ground_truth_label": 0
+        },
+        "posToNeg": {
+          "support": 985,
+          "correct": 691,
+          "accuracy_pct": 70.15,
+          "ground_truth_label": 0
+        },
+        "swap_number": {
+          "support": 355,
+          "correct": 207,
+          "accuracy_pct": 58.31,
+          "ground_truth_label": 0
+        }
+      }
+    },
+    "medical_mednli_heldout": {
+      "status": "NOT EVALUATED",
+      "reason": "Credentialed PhysioNet MedNLI raw files are absent locally (access-restricted)."
+    }
+  },
+  "human_annotation_and_calibration_baseline": {
+    "human_annotation_status": "pending_human_annotation",
+    "annotations_received": 0,
+    "total_expected": 400,
+    "inter_annotator_agreement_status": "not_estimable",
+    "calibration_readiness": "CALIBRATION_NOT_READY",
+    "calibrated": false,
+    "confidence": null
+  },
+  "identified_improvement_targets": [
+    "Corpus audit: 16,407 Medical docs (only 11,721 unique) indicate ~4,686 duplicate/repeated records and MedQuAD URL-only referral stubs entering chunks.",
+    "Independent PubMed-only Biomedical Retrieval Recall@10 is 0.0000 because none of the 116 BioASQ ground-truth PMIDs are present in PubMed-NCBI abstracts (only self-referential BioASQ snippets exist).",
+    "BiomedicalPipeline lacks comparative/multi-part query decomposition, biomedical abbreviation/synonym normalization, and entity-balanced evidence selection.",
+    "MedQuAD has no multi-document qrels; need an independent clinical & biomedical retrieval/answer benchmark with verifiable relevance judgments without fabricating labels.",
+    "Generation prompts and comparative synthesis need structured multi-passage comparative checks without altering provider chain or citation rules.",
+    "Claim-level verification needs explicit error analysis on sentence boundaries, citation inheritance, numeric/negation sensitivity, and parent-document truncation."
+  ]
+}

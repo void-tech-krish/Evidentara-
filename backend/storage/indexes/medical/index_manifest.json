@@ -1,0 +1,29 @@
+{
+  "domain": "medical",
+  "source_dataset_name": "MedQuAD v2 Cleaned (NIH 12 Institutes)",
+  "source_file_path": "E:\\MedBioRAG\\backend\\data\\processed\\v2_clean\\medical\\medical_documents_v2.jsonl",
+  "source_file_sha256": "e43261b66bd5d481c6862e9d234d34b4eedd3b4358553180a4f907042eca7bdc",
+  "source_document_count": 16407,
+  "unique_document_count": 15788,
+  "chunk_count": 27859,
+  "chunk_size": 220,
+  "chunk_overlap": 40,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_dimension": 384,
+  "faiss_index_type": "IndexFlatIP_with_IndexIDMap2",
+  "created_at_utc": "2026-12-01T09:20:09.435532+00:00",
+  "software_versions": {
+    "python": "3.12.3",
+    "faiss": "1.16.0",
+    "sentence_transformers": "6.3.0",
+    "rank_bm25": "0.2.2"
+  },
+  "index_files": {
+    "bm25_metadata": "bm25_metadata.json",
+    "bm25_chunks": "chunks_metadata.jsonl",
+    "bm25_tokens": "tokenized_corpus.jsonl",
+    "dense_index": "dense_faiss.index",
+    "dense_metadata": "dense_metadata.json",
+    "dense_mapping": "id_mapping.json"
+  }
+}

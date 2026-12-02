@@ -1,0 +1,21 @@
+{
+  "project": "Evidentara",
+  "generated_at": "2026-11-23T17:12:44.343389+00:00",
+  "backend_root": "E:\\MedBioRAG\\backend",
+  "datasets": [
+    {
+      "dataset": "BioASQ Task 8B public sample",
+      "source_url": "https://participants-area.bioasq.org/download/sampleData/task1b/",
+      "license_note": "BioASQ states its data resources are distributed under CC BY 2.5; preserve attribution and cite BioASQ papers.",
+      "output": "data\\raw\\biomedical\\bioasq\\bioasq_task8b_public_sample.json",
+      "question_count": 8,
+      "sha256": "b40020e87342f3162c647b63197f4222d65b262a3fcc89a102619cc742c90b41",
+      "warning": "This is an older Task 8B public sample for parser/prototype testing, NOT the BioASQ14 Task 14b 2026 training dataset."
+    }
+  ],
+  "warnings": [
+    "BioASQ public Task 8B sample is an older parser-development sample, not the 2026 Task 14b benchmark.",
+    "BioASQ14 Task 14b development/training data requires BioASQ registration/login.",
+    "PubMed abstracts can carry publisher-specific rights; do not redistribute without checking article-level terms."
+  ]
+}

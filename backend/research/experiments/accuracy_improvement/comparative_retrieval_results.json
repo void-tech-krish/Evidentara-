@@ -1,0 +1,310 @@
+{
+  "total_queries": 12,
+  "v1_both_entities_covered_count": 10,
+  "v2_current_both_entities_covered_count": 11,
+  "v2_qexp_decomp_both_entities_covered_count": 12,
+  "v1_stub_contaminations": 1,
+  "v2_qexp_stub_contaminations": 0,
+  "per_query": [
+    {
+      "domain": "medical",
+      "query": "What is the difference between heart failure and cardiac arrest?",
+      "v1_baseline": {
+        "e1_hits": 1,
+        "e2_hits": 4,
+        "both_covered": true,
+        "stub_hits": 1,
+        "passages": 5
+      },
+      "v2_current": {
+        "e1_hits": 2,
+        "e2_hits": 3,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_with_query_exp_and_decomp": {
+        "e1_hits": 3,
+        "e2_hits": 2,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      }
+    },
+    {
+      "domain": "medical",
+      "query": "Compare type 1 diabetes and type 2 diabetes",
+      "v1_baseline": {
+        "e1_hits": 5,
+        "e2_hits": 4,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_current": {
+        "e1_hits": 3,
+        "e2_hits": 4,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_with_query_exp_and_decomp": {
+        "e1_hits": 3,
+        "e2_hits": 4,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      }
+    },
+    {
+      "domain": "medical",
+      "query": "How does stroke differ from transient ischemic attack?",
+      "v1_baseline": {
+        "e1_hits": 5,
+        "e2_hits": 5,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_current": {
+        "e1_hits": 5,
+        "e2_hits": 4,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_with_query_exp_and_decomp": {
+        "e1_hits": 5,
+        "e2_hits": 4,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      }
+    },
+    {
+      "domain": "medical",
+      "query": "What is the difference between polycythemia vera and primary myelofibrosis?",
+      "v1_baseline": {
+        "e1_hits": 2,
+        "e2_hits": 3,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_current": {
+        "e1_hits": 3,
+        "e2_hits": 3,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_with_query_exp_and_decomp": {
+        "e1_hits": 3,
+        "e2_hits": 3,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      }
+    },
+    {
+      "domain": "medical",
+      "query": "Compare Crohn's disease and ulcerative colitis",
+      "v1_baseline": {
+        "e1_hits": 5,
+        "e2_hits": 4,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_current": {
+        "e1_hits": 4,
+        "e2_hits": 4,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_with_query_exp_and_decomp": {
+        "e1_hits": 4,
+        "e2_hits": 4,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      }
+    },
+    {
+      "domain": "medical",
+      "query": "What is the difference between acute kidney injury and chronic kidney disease?",
+      "v1_baseline": {
+        "e1_hits": 2,
+        "e2_hits": 4,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_current": {
+        "e1_hits": 2,
+        "e2_hits": 3,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_with_query_exp_and_decomp": {
+        "e1_hits": 2,
+        "e2_hits": 3,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      }
+    },
+    {
+      "domain": "medical",
+      "query": "Compare asthma and COPD",
+      "v1_baseline": {
+        "e1_hits": 1,
+        "e2_hits": 4,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_current": {
+        "e1_hits": 3,
+        "e2_hits": 3,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_with_query_exp_and_decomp": {
+        "e1_hits": 3,
+        "e2_hits": 3,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      }
+    },
+    {
+      "domain": "medical",
+      "query": "What is the difference between benign and malignant tumors?",
+      "v1_baseline": {
+        "e1_hits": 5,
+        "e2_hits": 5,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_current": {
+        "e1_hits": 5,
+        "e2_hits": 4,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_with_query_exp_and_decomp": {
+        "e1_hits": 5,
+        "e2_hits": 4,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      }
+    },
+    {
+      "domain": "medical",
+      "query": "HF vs SCA",
+      "v1_baseline": {
+        "e1_hits": 0,
+        "e2_hits": 4,
+        "both_covered": false,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_current": {
+        "e1_hits": 1,
+        "e2_hits": 5,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_with_query_exp_and_decomp": {
+        "e1_hits": 2,
+        "e2_hits": 3,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      }
+    },
+    {
+      "domain": "medical",
+      "query": "T1DM vs T2DM",
+      "v1_baseline": {
+        "e1_hits": 0,
+        "e2_hits": 0,
+        "both_covered": false,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_current": {
+        "e1_hits": 0,
+        "e2_hits": 0,
+        "both_covered": false,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_with_query_exp_and_decomp": {
+        "e1_hits": 1,
+        "e2_hits": 2,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      }
+    },
+    {
+      "domain": "biomedical",
+      "query": "What is the difference between TP53 and BRCA1 in cancer biology?",
+      "v1_baseline": {
+        "e1_hits": 1,
+        "e2_hits": 4,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_current": {
+        "e1_hits": 1,
+        "e2_hits": 4,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_with_query_exp_and_decomp": {
+        "e1_hits": 3,
+        "e2_hits": 2,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      }
+    },
+    {
+      "domain": "biomedical",
+      "query": "Compare apoptosis and necrosis",
+      "v1_baseline": {
+        "e1_hits": 4,
+        "e2_hits": 2,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_current": {
+        "e1_hits": 4,
+        "e2_hits": 2,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      },
+      "v2_with_query_exp_and_decomp": {
+        "e1_hits": 2,
+        "e2_hits": 2,
+        "both_covered": true,
+        "stub_hits": 0,
+        "passages": 5
+      }
+    }
+  ]
+}

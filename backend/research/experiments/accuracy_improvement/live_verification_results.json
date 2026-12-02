@@ -1,0 +1,127 @@
+{
+  "frontend_status_code": 200,
+  "health_status_code": 200,
+  "health_payload": {
+    "status": "healthy",
+    "app_name": "Evidentara",
+    "version": "0.1.0",
+    "environment": "development"
+  },
+  "retrieval_status_code": 200,
+  "retrieval_status_payload": {
+    "status": "success",
+    "active_device": "cpu",
+    "medical": {
+      "domain": "medical",
+      "is_built": true,
+      "is_loaded": false,
+      "chunk_count": 27859,
+      "document_count": 15788,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "index_date": "2026-12-01T09:20:09.435532+00:00",
+      "manifest_valid": true,
+      "index_path": "E:\\MedBioRAG\\backend\\storage\\indexes\\medical"
+    },
+    "biomedical": {
+      "domain": "biomedical",
+      "is_built": true,
+      "is_loaded": false,
+      "chunk_count": 1302,
+      "document_count": 582,
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "index_date": "2026-12-01T09:24:45.552962+00:00",
+      "manifest_valid": true,
+      "index_path": "E:\\MedBioRAG\\backend\\storage\\indexes\\biomedical"
+    }
+  },
+  "live_medical_comparative": {
+    "status_code": 200,
+    "summary": {
+      "model": "meta-llama/llama-3.3-70b-instruct",
+      "domain": "medical",
+      "answer_preview": "Heart failure is a condition in which the heart can't pump enough blood to meet the body's needs, and it does not mean that the heart has stopped or is about to stop working [S1, S2]. In contrast, cardiac arrest, also known as sudden cardiac arrest (SCA), is a",
+      "source_count": 5,
+      "cited_source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S5",
+        "S4"
+      ],
+      "evidence_verified": false,
+      "verification_status": "completed",
+      "claim_count": 6,
+      "claim_status_counts": {
+        "supported": 5,
+        "not_evaluated": 1
+      },
+      "claim_calibrated_values": [
+        false
+      ],
+      "claim_confidence_values": [
+        null
+      ],
+      "has_bionli_research_model": true
+    }
+  },
+  "live_biomedical_mechanistic": {
+    "status_code": 200,
+    "summary": {
+      "model": "meta-llama/llama-3.3-70b-instruct",
+      "domain": "biomedical",
+      "answer_preview": "TP53 regulates apoptosis through various mechanisms, including inducing a pro-apoptotic gene-expression profile with increased p53 and BAX expression and decreased BCL2 expression in Jurkat cells [S4]. In OVCAR-3 ovarian carcinoma cells, astaxanthin treatment ",
+      "source_count": 5,
+      "cited_source_ids": [
+        "S4",
+        "S1",
+        "S5",
+        "S3",
+        "S2"
+      ],
+      "evidence_verified": false,
+      "verification_status": "completed",
+      "claim_count": 5,
+      "claim_status_counts": {
+        "insufficient_evidence": 1,
+        "supported": 3,
+        "not_evaluated": 1
+      },
+      "claim_calibrated_values": [
+        false
+      ],
+      "claim_confidence_values": [
+        null
+      ],
+      "has_bionli_research_model": true
+    }
+  },
+  "live_abstention_trap": {
+    "status_code": 200,
+    "summary": {
+      "model": "meta-llama/llama-3.3-70b-instruct",
+      "domain": "medical",
+      "answer_preview": "There is no recommended dosage of synthetic compound ZYX-999 for acute pancreatitis [S1, S2, S3, S4, S5].",
+      "source_count": 5,
+      "cited_source_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "evidence_verified": false,
+      "verification_status": "completed",
+      "claim_count": 1,
+      "claim_status_counts": {
+        "conflicting_evidence": 1
+      },
+      "claim_calibrated_values": [
+        false
+      ],
+      "claim_confidence_values": [
+        null
+      ],
+      "has_bionli_research_model": true
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "phase": "5.4",
+  "phase5_4_status": "BLOCKED_PREFLIGHT",
+  "phase5_4_complete": false,
+  "phase5_5_calibration_ready": false,
+  "generated_at": "2026-11-28T06:38:03.240007+00:00",
+  "source_inputs": {
+    "reviewer_a_path": "E:/MedBioRAG/backend/research/experiments/phase5_3_human_annotation/reviewer_collection/reviewer_A/annotator_A_template.csv",
+    "reviewer_a_sha256": "a40ef414cf4675e37f68f998b99120f1b3833e3ebe8e929c79401b9dd44ed4e4",
+    "reviewer_b_path": "E:/MedBioRAG/backend/research/experiments/phase5_3_human_annotation/reviewer_collection/reviewer_B/annotator_B_template.csv",
+    "reviewer_b_sha256": "af457ff7a926cd3432dc036e8e48263909c3d28c957368fd9a21abf1882d1585"
+  },
+  "lifecycle_counts": {
+    "expected_pairs": 200,
+    "independently_annotated_pairs": 0,
+    "agreement_calculated": false,
+    "disagreement_unresolved": 0,
+    "human_adjudicated": 0,
+    "final_consensus_label": 0
+  },
+  "blockers": [
+    "BIO_REVIEWER_A qualification records not verified (qualification_verified=false or missing credentials/COI/confidentiality).",
+    "BIO_REVIEWER_B qualification records not verified (qualification_verified=false or missing credentials/COI/confidentiality).",
+    "No submitted Reviewer A file archived in raw_submissions/reviewer_A/.",
+    "No submitted Reviewer B file archived in raw_submissions/reviewer_B/.",
+    "Reviewer A completed valid annotations = 0 / 200 (200 pending).",
+    "Reviewer B completed valid annotations = 0 / 200 (200 pending).",
+    "Collection manifest reports human_annotation_status='pending_human_annotation', expected 'completed'.",
+    "Common completed unique pair_ids = 0 / 200."
+  ]
+}

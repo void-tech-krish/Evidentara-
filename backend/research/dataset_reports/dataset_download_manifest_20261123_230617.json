@@ -1,0 +1,24 @@
+{
+  "project": "Evidentara",
+  "generated_at": "2026-11-23T17:35:36.810736+00:00",
+  "backend_root": "E:\\MedBioRAG\\backend",
+  "datasets": [
+    {
+      "dataset": "PubMed targeted sample (pubmed_expanded_sample)",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/ and NCBI E-utilities",
+      "query": "((\"molecular biology\"[Title/Abstract]) OR (\"protein structure and function\"[Title/Abstract]) OR (\"insulin receptor signaling\"[Title/Abstract]) OR (\"genetic mutations\"[Title/Abstract]) OR (\"gene expression\"[Title/Abstract]) OR (\"cellular signaling\"[Title/Abstract]) OR (\"molecular mechanisms of disease\"[Title/Abstract]) OR (\"biomedical artificial intelligence\"[Title/Abstract])) AND (\"2020/01/01\"[Date - Publication] : \"3000\"[Date - Publication])",
+      "requested_records": 500,
+      "retrieved_pmids": 500,
+      "records_with_title_or_abstract": 500,
+      "jsonl_output": "data\\raw\\biomedical\\pubmed\\pubmed_expanded_sample.jsonl",
+      "raw_xml_output": "data\\raw\\biomedical\\pubmed\\pubmed_expanded_sample.xml",
+      "sha256_jsonl": "ae5fdf82bfde5522940ab229195e267401a6a044f74b4e5b43bfe083c6c150c6",
+      "rights_note": "For local research ingestion only at first. PubMed abstracts may be copyrighted; verify each record's rights before redistribution or public deployment."
+    }
+  ],
+  "warnings": [
+    "BioASQ public Task 8B sample is an older parser-development sample, not the 2026 Task 14b benchmark.",
+    "BioASQ14 Task 14b development/training data requires BioASQ registration/login.",
+    "PubMed abstracts can carry publisher-specific rights; do not redistribute without checking article-level terms."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "dataset": "BioNLI",
+  "version": "EMNLP 2022 Findings",
+  "source": "https://github.com/StonyBrookNLP/BioNLI",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+  "task_type": "Binary Mechanistic Consistency (consistent vs inconsistent)",
+  "label_schema": {
+    "class_1": "consistent (original abstract conclusion)",
+    "class_0": "inconsistent (adversarial mechanistic perturbations: swap_number, posToNeg, negToPos, etc.)"
+  },
+  "status": "repository_cloned",
+  "repository_path": "E:\\MedBioRAG\\backend\\data\\raw\\verification\\biomedical\\bionli\\repo",
+  "csv_available": false,
+  "note": "BioNLI is natively a binary mechanistic consistency dataset. Inconsistent examples do not map to classical 3-class contradiction without semantic audit."
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-11-28T06:38:25.710502+00:00",
+  "real_calibration_performed": false,
+  "calibration_status": "not_calibrated",
+  "calibrated": false,
+  "confidence": null,
+  "forbidden_pmid_audit": {
+    "train_balanced.csv": 5544,
+    "dev_balanced.csv": 2820,
+    "test.csv": 1112,
+    "phase5_3_pool_b_pmids": 120
+  },
+  "medical_nli_validation": {
+    "task_name": "medical_nli",
+    "total_input_records": 0,
+    "eligible_count": 0,
+    "quarantined_count": 0,
+    "quarantined_records": [],
+    "fit_group_count": 0,
+    "eval_group_count": 0,
+    "leakage_errors": [],
+    "schema_incompatibilities": [],
+    "duplicate_errors": [],
+    "missing_or_invalid_errors": [],
+    "unadjudicated_errors": []
+  },
+  "biomedical_nli_validation": {
+    "task_name": "biomedical_nli",
+    "total_input_records": 0,
+    "eligible_count": 0,
+    "quarantined_count": 0,
+    "quarantined_records": [],
+    "fit_group_count": 0,
+    "eval_group_count": 0,
+    "leakage_errors": [],
+    "schema_incompatibilities": [],
+    "duplicate_errors": [],
+    "missing_or_invalid_errors": [],
+    "unadjudicated_errors": []
+  },
+  "runtime_artifact_status": {
+    "medical_nli": {
+      "calibrated": false,
+      "calibration_status": "not_calibrated",
+      "confidence": null,
+      "artifact_state": "calibration_artifact_missing",
+      "reason": "No fitted calibration parameter artifact exists for this model backend."
+    },
+    "biomedical_nli": {
+      "calibrated": false,
+      "calibration_status": "not_calibrated",
+      "confidence": null,
+      "artifact_state": "calibration_artifact_missing",
+      "reason": "No fitted calibration parameter artifact exists for this model backend."
+    }
+  }
+}

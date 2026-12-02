@@ -1,0 +1,278 @@
+{
+  "generated_at": "2026-12-01T10:28:16.246807+00:00",
+  "dataset": {
+    "path": "backend\\research\\experiments\\accuracy_improvement\\benchmark_v1\\bionli_heldout_disjoint_test_v1.jsonl",
+    "total_rows": 4918,
+    "unique_pmids": 1000,
+    "train_pmid_overlap": 0,
+    "dev_pmid_overlap": 0,
+    "class_distribution": {
+      "CONSISTENT": 1000,
+      "INCONSISTENT": 3918
+    }
+  },
+  "biomedical_nli_comparison": {
+    "majority_class_baseline": {
+      "majority_label": "INCONSISTENT",
+      "metrics": {
+        "n": 4918,
+        "accuracy": 0.7967,
+        "balanced_accuracy": 0.5,
+        "macro_precision": 0.3983,
+        "macro_recall": 0.5,
+        "macro_f1": 0.4434,
+        "mcc": 0.0,
+        "roc_auc": 0.5,
+        "confusion_matrix": {
+          "tn": 3918,
+          "fp": 0,
+          "fn": 1000,
+          "tp": 0
+        },
+        "per_class": {
+          "INCONSISTENT": {
+            "precision": 0.7967,
+            "recall": 1.0,
+            "f1": 0.8868,
+            "support": 3918,
+            "true_positives": 3918,
+            "false_positives": 1000,
+            "false_negatives": 0
+          },
+          "CONSISTENT": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1000,
+            "true_positives": 0,
+            "false_positives": 0,
+            "false_negatives": 1000
+          }
+        }
+      },
+      "pmid_bootstrap_ci": {
+        "n_clusters_pmids": 1000,
+        "n_bootstrap": 1000,
+        "seed": 42,
+        "accuracy": {
+          "mean": 0.7967,
+          "ci95_low": 0.7941,
+          "ci95_high": 0.799
+        },
+        "macro_f1": {
+          "mean": 0.4434,
+          "ci95_low": 0.4426,
+          "ci95_high": 0.4441
+        },
+        "balanced_accuracy": {
+          "mean": 0.5,
+          "ci95_low": 0.5,
+          "ci95_high": 0.5
+        }
+      }
+    },
+    "rule_based_heuristic_baseline": {
+      "backend": "heuristic",
+      "runtime_seconds": 0.96,
+      "metrics": {
+        "n": 4918,
+        "accuracy": 0.6289,
+        "balanced_accuracy": 0.5161,
+        "macro_precision": 0.5124,
+        "macro_recall": 0.5161,
+        "macro_f1": 0.5076,
+        "mcc": 0.0283,
+        "roc_auc": 0.497,
+        "confusion_matrix": {
+          "tn": 2767,
+          "fp": 1151,
+          "fn": 674,
+          "tp": 326
+        },
+        "per_class": {
+          "INCONSISTENT": {
+            "precision": 0.8041,
+            "recall": 0.7062,
+            "f1": 0.752,
+            "support": 3918,
+            "true_positives": 2767,
+            "false_positives": 674,
+            "false_negatives": 1151
+          },
+          "CONSISTENT": {
+            "precision": 0.2207,
+            "recall": 0.326,
+            "f1": 0.2632,
+            "support": 1000,
+            "true_positives": 326,
+            "false_positives": 1151,
+            "false_negatives": 674
+          }
+        }
+      },
+      "pmid_bootstrap_ci": {
+        "n_clusters_pmids": 1000,
+        "n_bootstrap": 1000,
+        "seed": 42,
+        "accuracy": {
+          "mean": 0.6289,
+          "ci95_low": 0.6154,
+          "ci95_high": 0.6417
+        },
+        "macro_f1": {
+          "mean": 0.5076,
+          "ci95_low": 0.503,
+          "ci95_high": 0.5125
+        },
+        "balanced_accuracy": {
+          "mean": 0.5163,
+          "ci95_low": 0.5105,
+          "ci95_high": 0.5226
+        }
+      }
+    },
+    "bionli_biomedbert": {
+      "backend": "bionli_biomedbert",
+      "device": "cpu",
+      "runtime_seconds": 2048.94,
+      "calibrated": false,
+      "calibration_status": "not_calibrated",
+      "metrics": {
+        "n": 4918,
+        "accuracy": 0.8591,
+        "balanced_accuracy": 0.8713,
+        "macro_precision": 0.7863,
+        "macro_recall": 0.8713,
+        "macro_f1": 0.813,
+        "mcc": 0.6521,
+        "roc_auc": 0.9433,
+        "confusion_matrix": {
+          "tn": 3333,
+          "fp": 585,
+          "fn": 108,
+          "tp": 892
+        },
+        "per_class": {
+          "INCONSISTENT": {
+            "precision": 0.9686,
+            "recall": 0.8507,
+            "f1": 0.9058,
+            "support": 3918,
+            "true_positives": 3333,
+            "false_positives": 108,
+            "false_negatives": 585
+          },
+          "CONSISTENT": {
+            "precision": 0.6039,
+            "recall": 0.892,
+            "f1": 0.7202,
+            "support": 1000,
+            "true_positives": 892,
+            "false_positives": 585,
+            "false_negatives": 108
+          }
+        }
+      },
+      "pmid_bootstrap_ci": {
+        "n_clusters_pmids": 1000,
+        "n_bootstrap": 1000,
+        "seed": 42,
+        "accuracy": {
+          "mean": 0.8591,
+          "ci95_low": 0.8488,
+          "ci95_high": 0.8695
+        },
+        "macro_f1": {
+          "mean": 0.813,
+          "ci95_low": 0.8011,
+          "ci95_high": 0.825
+        },
+        "balanced_accuracy": {
+          "mean": 0.8711,
+          "ci95_low": 0.8611,
+          "ci95_high": 0.8818
+        }
+      }
+    }
+  },
+  "biomedical_subgroup_breakdown": {
+    "LPR": {
+      "count": 287,
+      "true_distribution": {
+        "INCONSISTENT": 287
+      },
+      "bionli_biomedbert_accuracy": 0.7247,
+      "heuristic_accuracy": 0.7073
+    },
+    "SEN": {
+      "count": 1000,
+      "true_distribution": {
+        "INCONSISTENT": 1000
+      },
+      "bionli_biomedbert_accuracy": 0.897,
+      "heuristic_accuracy": 0.674
+    },
+    "SEP": {
+      "count": 1000,
+      "true_distribution": {
+        "INCONSISTENT": 1000
+      },
+      "bionli_biomedbert_accuracy": 0.915,
+      "heuristic_accuracy": 0.674
+    },
+    "SRE": {
+      "count": 2,
+      "true_distribution": {
+        "INCONSISTENT": 2
+      },
+      "bionli_biomedbert_accuracy": 1.0,
+      "heuristic_accuracy": 0.5
+    },
+    "SREO": {
+      "count": 891,
+      "true_distribution": {
+        "INCONSISTENT": 891
+      },
+      "bionli_biomedbert_accuracy": 0.9226,
+      "heuristic_accuracy": 0.8227
+    },
+    "negToPos": {
+      "count": 30,
+      "true_distribution": {
+        "INCONSISTENT": 30
+      },
+      "bionli_biomedbert_accuracy": 0.1667,
+      "heuristic_accuracy": 0.6
+    },
+    "pos": {
+      "count": 1000,
+      "true_distribution": {
+        "CONSISTENT": 1000
+      },
+      "bionli_biomedbert_accuracy": 0.892,
+      "heuristic_accuracy": 0.326
+    },
+    "posToNeg": {
+      "count": 442,
+      "true_distribution": {
+        "INCONSISTENT": 442
+      },
+      "bionli_biomedbert_accuracy": 0.7285,
+      "heuristic_accuracy": 0.5271
+    },
+    "swap_number": {
+      "count": 266,
+      "true_distribution": {
+        "INCONSISTENT": 266
+      },
+      "bionli_biomedbert_accuracy": 0.609,
+      "heuristic_accuracy": 0.8684
+    }
+  },
+  "medical_nli_heldout_status": {
+    "status": "NOT EVALUATED",
+    "reason": "Official PhysioNet MedNLI held-out test split (mli_test_v1.jsonl) is access-restricted and absent locally; end-to-end clinical human verification has 0/400 annotations received.",
+    "curated_diagnostic_probe_summary": null
+  },
+  "biomedical_diagnostic_probe_summary": null
+}

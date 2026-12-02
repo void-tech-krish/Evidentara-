@@ -1,0 +1,537 @@
+{
+  "phase": "5.2C",
+  "title": "BioNLI BiomedBERT Fine-Tuning Manifest",
+  "timestamp": "2026-11-24T19:52:42.041927+00:00",
+  "model_architecture": {
+    "base_model": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext",
+    "architecture": "BertForSequenceClassification",
+    "num_labels": 2,
+    "id2label": {
+      "0": "INCONSISTENT",
+      "1": "CONSISTENT"
+    },
+    "label2id": {
+      "INCONSISTENT": 0,
+      "CONSISTENT": 1
+    },
+    "max_position_embeddings": 512,
+    "vocab_size": 30522
+  },
+  "training_environment": {
+    "device": "cuda:0",
+    "pytorch_version": "2.5.1+cu121",
+    "cuda_available": true,
+    "cuda_version": "12.1",
+    "gpu_model": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "fp16_mixed_precision": true,
+    "gradient_checkpointing": true,
+    "peak_vram_benchmark_mb": 875.99
+  },
+  "hyperparameters": {
+    "epochs": 3,
+    "micro_batch_size": 2,
+    "gradient_accumulation_steps": 8,
+    "effective_batch_size": 16,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_sequence_length": 512,
+    "early_stopping_metric": "macro_f1"
+  },
+  "datasets": {
+    "train_file": "backend/data/processed/verification/biomedical/bionli/phase5_2c_max512/train_prepared_max512.jsonl",
+    "dev_file": "backend/data/processed/verification/biomedical/bionli/phase5_2c_max512/dev_prepared_max512.jsonl",
+    "train_count": 5544,
+    "dev_count": 12806,
+    "public_test_csv_excluded": true
+  },
+  "training_results": {
+    "best_epoch": 3,
+    "best_macro_f1": 0.8365,
+    "best_metrics": {
+      "macro_f1": 0.8365,
+      "balanced_accuracy": 0.8859,
+      "accuracy": 0.873,
+      "mcc": 0.6933,
+      "roc_auc": 0.9487,
+      "pr_auc": 0.822,
+      "confusion_matrix": [
+        [
+          8617,
+          1369
+        ],
+        [
+          257,
+          2563
+        ]
+      ],
+      "per_class": {
+        "inconsistent_0": {
+          "precision": 0.971,
+          "recall": 0.8629,
+          "f1": 0.9138,
+          "support": 9986
+        },
+        "consistent_1": {
+          "precision": 0.6518,
+          "recall": 0.9089,
+          "f1": 0.7592,
+          "support": 2820
+        }
+      },
+      "subgroups": {
+        "LPR": {
+          "support": 403,
+          "correct": 272,
+          "accuracy_pct": 67.49,
+          "ground_truth_label": 0
+        },
+        "SEN": {
+          "support": 2820,
+          "correct": 2533,
+          "accuracy_pct": 89.82,
+          "ground_truth_label": 0
+        },
+        "SEP": {
+          "support": 2820,
+          "correct": 2601,
+          "accuracy_pct": 92.23,
+          "ground_truth_label": 0
+        },
+        "SRE": {
+          "support": 26,
+          "correct": 11,
+          "accuracy_pct": 42.31,
+          "ground_truth_label": 0
+        },
+        "SREO": {
+          "support": 2346,
+          "correct": 2192,
+          "accuracy_pct": 93.44,
+          "ground_truth_label": 0
+        },
+        "generation": {
+          "support": 38,
+          "correct": 17,
+          "accuracy_pct": 44.74,
+          "ground_truth_label": 0
+        },
+        "generation_nd": {
+          "support": 27,
+          "correct": 20,
+          "accuracy_pct": 74.07,
+          "ground_truth_label": 0
+        },
+        "generation_nd_SEN": {
+          "support": 74,
+          "correct": 55,
+          "accuracy_pct": 74.32,
+          "ground_truth_label": 0
+        },
+        "generation_nd_SRE": {
+          "support": 2,
+          "correct": 2,
+          "accuracy_pct": 100.0,
+          "ground_truth_label": 0
+        },
+        "negToPos": {
+          "support": 90,
+          "correct": 16,
+          "accuracy_pct": 17.78,
+          "ground_truth_label": 0
+        },
+        "pos": {
+          "support": 2820,
+          "correct": 2563,
+          "accuracy_pct": 90.89,
+          "ground_truth_label": 1
+        },
+        "posToNeg": {
+          "support": 985,
+          "correct": 691,
+          "accuracy_pct": 70.15,
+          "ground_truth_label": 0
+        },
+        "swap_number": {
+          "support": 355,
+          "correct": 207,
+          "accuracy_pct": 58.31,
+          "ground_truth_label": 0
+        }
+      },
+      "dev_loss": 0.3229
+    },
+    "epoch_history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.6803,
+        "dev_loss": 0.3884,
+        "epoch_duration_seconds": 407.31,
+        "macro_f1": 0.7232,
+        "balanced_accuracy": 0.7149,
+        "accuracy": 0.8173,
+        "mcc": 0.448,
+        "roc_auc": 0.8631,
+        "pr_auc": 0.5983,
+        "confusion_matrix": [
+          [
+            8966,
+            1020
+          ],
+          [
+            1320,
+            1500
+          ]
+        ],
+        "per_class": {
+          "inconsistent_0": {
+            "precision": 0.8717,
+            "recall": 0.8979,
+            "f1": 0.8846,
+            "support": 9986
+          },
+          "consistent_1": {
+            "precision": 0.5952,
+            "recall": 0.5319,
+            "f1": 0.5618,
+            "support": 2820
+          }
+        },
+        "subgroups": {
+          "LPR": {
+            "support": 403,
+            "correct": 197,
+            "accuracy_pct": 48.88,
+            "ground_truth_label": 0
+          },
+          "SEN": {
+            "support": 2820,
+            "correct": 2747,
+            "accuracy_pct": 97.41,
+            "ground_truth_label": 0
+          },
+          "SEP": {
+            "support": 2820,
+            "correct": 2773,
+            "accuracy_pct": 98.33,
+            "ground_truth_label": 0
+          },
+          "SRE": {
+            "support": 26,
+            "correct": 24,
+            "accuracy_pct": 92.31,
+            "ground_truth_label": 0
+          },
+          "SREO": {
+            "support": 2346,
+            "correct": 2058,
+            "accuracy_pct": 87.72,
+            "ground_truth_label": 0
+          },
+          "generation": {
+            "support": 38,
+            "correct": 31,
+            "accuracy_pct": 81.58,
+            "ground_truth_label": 0
+          },
+          "generation_nd": {
+            "support": 27,
+            "correct": 23,
+            "accuracy_pct": 85.19,
+            "ground_truth_label": 0
+          },
+          "generation_nd_SEN": {
+            "support": 74,
+            "correct": 66,
+            "accuracy_pct": 89.19,
+            "ground_truth_label": 0
+          },
+          "generation_nd_SRE": {
+            "support": 2,
+            "correct": 2,
+            "accuracy_pct": 100.0,
+            "ground_truth_label": 0
+          },
+          "negToPos": {
+            "support": 90,
+            "correct": 48,
+            "accuracy_pct": 53.33,
+            "ground_truth_label": 0
+          },
+          "pos": {
+            "support": 2820,
+            "correct": 1500,
+            "accuracy_pct": 53.19,
+            "ground_truth_label": 1
+          },
+          "posToNeg": {
+            "support": 985,
+            "correct": 788,
+            "accuracy_pct": 80.0,
+            "ground_truth_label": 0
+          },
+          "swap_number": {
+            "support": 355,
+            "correct": 209,
+            "accuracy_pct": 58.87,
+            "ground_truth_label": 0
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.4485,
+        "dev_loss": 0.2627,
+        "epoch_duration_seconds": 395.2,
+        "macro_f1": 0.8285,
+        "balanced_accuracy": 0.8452,
+        "accuracy": 0.8765,
+        "mcc": 0.6599,
+        "roc_auc": 0.9396,
+        "pr_auc": 0.7893,
+        "confusion_matrix": [
+          [
+            8998,
+            988
+          ],
+          [
+            594,
+            2226
+          ]
+        ],
+        "per_class": {
+          "inconsistent_0": {
+            "precision": 0.9381,
+            "recall": 0.9011,
+            "f1": 0.9192,
+            "support": 9986
+          },
+          "consistent_1": {
+            "precision": 0.6926,
+            "recall": 0.7894,
+            "f1": 0.7378,
+            "support": 2820
+          }
+        },
+        "subgroups": {
+          "LPR": {
+            "support": 403,
+            "correct": 292,
+            "accuracy_pct": 72.46,
+            "ground_truth_label": 0
+          },
+          "SEN": {
+            "support": 2820,
+            "correct": 2683,
+            "accuracy_pct": 95.14,
+            "ground_truth_label": 0
+          },
+          "SEP": {
+            "support": 2820,
+            "correct": 2723,
+            "accuracy_pct": 96.56,
+            "ground_truth_label": 0
+          },
+          "SRE": {
+            "support": 26,
+            "correct": 19,
+            "accuracy_pct": 73.08,
+            "ground_truth_label": 0
+          },
+          "SREO": {
+            "support": 2346,
+            "correct": 2243,
+            "accuracy_pct": 95.61,
+            "ground_truth_label": 0
+          },
+          "generation": {
+            "support": 38,
+            "correct": 29,
+            "accuracy_pct": 76.32,
+            "ground_truth_label": 0
+          },
+          "generation_nd": {
+            "support": 27,
+            "correct": 22,
+            "accuracy_pct": 81.48,
+            "ground_truth_label": 0
+          },
+          "generation_nd_SEN": {
+            "support": 74,
+            "correct": 62,
+            "accuracy_pct": 83.78,
+            "ground_truth_label": 0
+          },
+          "generation_nd_SRE": {
+            "support": 2,
+            "correct": 2,
+            "accuracy_pct": 100.0,
+            "ground_truth_label": 0
+          },
+          "negToPos": {
+            "support": 90,
+            "correct": 25,
+            "accuracy_pct": 27.78,
+            "ground_truth_label": 0
+          },
+          "pos": {
+            "support": 2820,
+            "correct": 2226,
+            "accuracy_pct": 78.94,
+            "ground_truth_label": 1
+          },
+          "posToNeg": {
+            "support": 985,
+            "correct": 687,
+            "accuracy_pct": 69.75,
+            "ground_truth_label": 0
+          },
+          "swap_number": {
+            "support": 355,
+            "correct": 211,
+            "accuracy_pct": 59.44,
+            "ground_truth_label": 0
+          }
+        }
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.2683,
+        "dev_loss": 0.3229,
+        "epoch_duration_seconds": 395.36,
+        "macro_f1": 0.8365,
+        "balanced_accuracy": 0.8859,
+        "accuracy": 0.873,
+        "mcc": 0.6933,
+        "roc_auc": 0.9487,
+        "pr_auc": 0.822,
+        "confusion_matrix": [
+          [
+            8617,
+            1369
+          ],
+          [
+            257,
+            2563
+          ]
+        ],
+        "per_class": {
+          "inconsistent_0": {
+            "precision": 0.971,
+            "recall": 0.8629,
+            "f1": 0.9138,
+            "support": 9986
+          },
+          "consistent_1": {
+            "precision": 0.6518,
+            "recall": 0.9089,
+            "f1": 0.7592,
+            "support": 2820
+          }
+        },
+        "subgroups": {
+          "LPR": {
+            "support": 403,
+            "correct": 272,
+            "accuracy_pct": 67.49,
+            "ground_truth_label": 0
+          },
+          "SEN": {
+            "support": 2820,
+            "correct": 2533,
+            "accuracy_pct": 89.82,
+            "ground_truth_label": 0
+          },
+          "SEP": {
+            "support": 2820,
+            "correct": 2601,
+            "accuracy_pct": 92.23,
+            "ground_truth_label": 0
+          },
+          "SRE": {
+            "support": 26,
+            "correct": 11,
+            "accuracy_pct": 42.31,
+            "ground_truth_label": 0
+          },
+          "SREO": {
+            "support": 2346,
+            "correct": 2192,
+            "accuracy_pct": 93.44,
+            "ground_truth_label": 0
+          },
+          "generation": {
+            "support": 38,
+            "correct": 17,
+            "accuracy_pct": 44.74,
+            "ground_truth_label": 0
+          },
+          "generation_nd": {
+            "support": 27,
+            "correct": 20,
+            "accuracy_pct": 74.07,
+            "ground_truth_label": 0
+          },
+          "generation_nd_SEN": {
+            "support": 74,
+            "correct": 55,
+            "accuracy_pct": 74.32,
+            "ground_truth_label": 0
+          },
+          "generation_nd_SRE": {
+            "support": 2,
+            "correct": 2,
+            "accuracy_pct": 100.0,
+            "ground_truth_label": 0
+          },
+          "negToPos": {
+            "support": 90,
+            "correct": 16,
+            "accuracy_pct": 17.78,
+            "ground_truth_label": 0
+          },
+          "pos": {
+            "support": 2820,
+            "correct": 2563,
+            "accuracy_pct": 90.89,
+            "ground_truth_label": 1
+          },
+          "posToNeg": {
+            "support": 985,
+            "correct": 691,
+            "accuracy_pct": 70.15,
+            "ground_truth_label": 0
+          },
+          "swap_number": {
+            "support": 355,
+            "correct": 207,
+            "accuracy_pct": 58.31,
+            "ground_truth_label": 0
+          }
+        }
+      }
+    ],
+    "total_duration_seconds": 1201.68,
+    "output_dir": "backend/storage/models/biomedical/bionli/biomedbert-bionli"
+  },
+  "smoke_test_results": {
+    "reload_success": true,
+    "output_logits": [
+      0.25174257159233093,
+      -0.28464004397392273
+    ],
+    "uncalibrated_probabilities": [
+      0.6309705376625061,
+      0.3690294623374939
+    ],
+    "predicted_index": 0,
+    "predicted_label": "INCONSISTENT",
+    "logits_shape": [
+      1,
+      2
+    ],
+    "status": "uncalibrated"
+  },
+  "checkpoint_location": "backend/storage/models/biomedical/bionli/biomedbert-bionli",
+  "status": "completed_uncalibrated"
+}

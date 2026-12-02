@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "benchmark_version": "v1.0.0",
+  "generated_at_utc": "2026-12-01T09:49:14.428814+00:00",
+  "medical_benchmark": {
+    "file": "E:\\MedBioRAG\\backend\\research\\experiments\\accuracy_improvement\\benchmark_v1\\medical_benchmark_v1.jsonl",
+    "sha256": "ba8ff996aa83a8036f1038954398b4ff0518c5c317e1c75c0be17722687173ae",
+    "total_questions": 42,
+    "category_breakdown": {
+      "disease_definition": 6,
+      "symptoms": 6,
+      "diagnosis": 6,
+      "treatment": 6,
+      "emergency_conditions": 6,
+      "risk_factors": 6,
+      "comparative_clinical": 6
+    },
+    "overlap_with_step2_val": 0
+  },
+  "biomedical_qa_benchmark": {
+    "file": "E:\\MedBioRAG\\backend\\research\\experiments\\accuracy_improvement\\benchmark_v1\\biomedical_qa_benchmark_v1.jsonl",
+    "sha256": "5140c4208710ac3ca33034820a8e13e3a8e2d570675935bf6e0c189d9f738789",
+    "total_questions": 18,
+    "category_breakdown": {
+      "scientific_findings": 8,
+      "molecular_interactions": 2,
+      "gene_protein_functions": 2,
+      "biological_pathways": 2,
+      "drug_mechanisms": 2,
+      "multi_passage_synthesis": 2
+    }
+  },
+  "bionli_heldout_disjoint_test": {
+    "file": "E:\\MedBioRAG\\backend\\research\\experiments\\accuracy_improvement\\benchmark_v1\\bionli_heldout_disjoint_test_v1.jsonl",
+    "sha256": "f64401a799ed16ca55fd66a248c2a67af1b9208995417ab0b6a9d1937c044125",
+    "native_task": "binary_mechanistic_consistency (INCONSISTENT=0, CONSISTENT=1)",
+    "raw_test_rows": 6308,
+    "raw_test_unique_pmids": 1112,
+    "removed_due_to_dev_or_train_pmid_overlap": 1390,
+    "removed_due_to_text_overlap": 0,
+    "removed_internal_duplicates": 0,
+    "final_strictly_disjoint_rows": 4918,
+    "final_unique_pmids": 1000,
+    "overlap_with_train_pmids": 0,
+    "overlap_with_dev_pmids": 0,
+    "label_distribution": {
+      "CONSISTENT": 1000,
+      "INCONSISTENT": 3918
+    },
+    "subgroup_distribution": {
+      "pos": 1000,
+      "SREO": 891,
+      "posToNeg": 442,
+      "SEN": 1000,
+      "SEP": 1000,
+      "swap_number": 266,
+      "LPR": 287,
+      "negToPos": 30,
+      "SRE": 2
+    }
+  },
+  "human_annotation_preservation": {
+    "status": "pending_human_annotation",
+    "annotations_received_count": 0,
+    "total_expected_annotations": 400,
+    "qualified_experts_assigned": false,
+    "inter_annotator_agreement_status": "not_estimable",
+    "modified": false
+  }
+}

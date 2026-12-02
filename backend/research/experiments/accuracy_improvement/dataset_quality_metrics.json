@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-01T09:22:52.617310+00:00",
+  "medical": {
+    "documents": {
+      "domain": "medical",
+      "raw_audit_counts": {
+        "total_input_documents": 16407,
+        "missing_section_info": 16407,
+        "duplicate_content_rows": 598,
+        "duplicate_source_ids": 4274,
+        "colliding_ids_repaired": 4091,
+        "url_only_referral_stubs": 6,
+        "broken_question_echo_records": 15
+      },
+      "cleaned_v2_document_count": 15788,
+      "quarantined_count": 619,
+      "unique_v2_record_ids": 15788,
+      "mean_quality_score_baseline": 0.9103,
+      "mean_quality_score_v2_kept": 1.0
+    },
+    "baseline_chunks_count": 22661,
+    "baseline_duplicate_chunk_passages": 2622,
+    "v2_chunks": {
+      "raw_chunks_before_boilerplate_filter": 30105,
+      "removed_boilerplate_chunks": 2246,
+      "final_v2_chunks": 27859,
+      "unique_parent_doc_ids": 15788,
+      "remaining_duplicate_passages": 398
+    },
+    "index_verification": {
+      "domain": "medical",
+      "duration_seconds": 0.51,
+      "indexed_chunks": 27859,
+      "orphan_parent_doc_ids": 0,
+      "faiss_ntotal": 27859,
+      "manifest_sha256_match": true
+    }
+  },
+  "biomedical": {
+    "documents": {
+      "domain": "biomedical",
+      "raw_audit_counts": {
+        "total_input_documents": 588,
+        "missing_section_info": 588,
+        "duplicate_content_rows": 5,
+        "url_only_referral_stubs": 1
+      },
+      "cleaned_v2_document_count": 582,
+      "quarantined_count": 6,
+      "unique_v2_record_ids": 582,
+      "mean_quality_score_baseline": 0.9458,
+      "mean_quality_score_v2_kept": 1.0
+    },
+    "baseline_chunks_count": 1303,
+    "baseline_duplicate_chunk_passages": 0,
+    "v2_chunks": {
+      "raw_chunks_before_boilerplate_filter": 1302,
+      "removed_boilerplate_chunks": 0,
+      "final_v2_chunks": 1302,
+      "unique_parent_doc_ids": 582,
+      "remaining_duplicate_passages": 0
+    },
+    "index_verification": {
+      "domain": "biomedical",
+      "duration_seconds": 40.64,
+      "indexed_chunks": 1302,
+      "orphan_parent_doc_ids": 0,
+      "faiss_ntotal": 1302,
+      "manifest_sha256_match": true
+    }
+  }
+}

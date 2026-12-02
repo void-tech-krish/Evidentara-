@@ -1,0 +1,91 @@
+# Python byte-compiled / cache files
+**/__pycache__/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Python virtual environments (local development & research training only, never committed)
+**/.venv/
+**/.venv-bionli/
+.venv/
+.venv-bionli/
+venv/
+ENV/
+env/
+
+# Environment & local secret files (keep .env.example templates tracked)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.local
+**/.env.*.local
+!**/.env.example
+backend/.env
+frontend/.env
+*.pem
+*.key
+
+# Node.js dependencies & builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+build/
+*.tsbuildinfo
+
+# Application log files & temporary scratch
+*.log
+backend/logs/*.log
+logs/
+backend/scratch/
+
+# Test & Lint caches
+**/.pytest_cache/
+**/.ruff_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Large datasets, models & indexes (retain .gitkeep, manifests, configs, and docs)
+backend/data/raw/*
+!backend/data/raw/.gitkeep
+!backend/data/raw/medical/
+backend/data/raw/medical/*
+!backend/data/raw/medical/.gitkeep
+!backend/data/raw/biomedical/
+backend/data/raw/biomedical/*
+!backend/data/raw/biomedical/.gitkeep
+
+backend/data/processed/*
+!backend/data/processed/.gitkeep
+!backend/data/processed/medical/
+backend/data/processed/medical/*
+!backend/data/processed/medical/.gitkeep
+!backend/data/processed/biomedical/
+backend/data/processed/biomedical/*
+!backend/data/processed/biomedical/.gitkeep
+
+backend/storage/indexes/*
+!backend/storage/indexes/.gitkeep
+!backend/storage/indexes/medical/
+backend/storage/indexes/medical/*
+!backend/storage/indexes/medical/.gitkeep
+!backend/storage/indexes/medical/index_manifest.json
+!backend/storage/indexes/biomedical/
+backend/storage/indexes/biomedical/*
+!backend/storage/indexes/biomedical/.gitkeep
+!backend/storage/indexes/biomedical/index_manifest.json
+backend/storage/indexes_v1_baseline/
+
+backend/storage/models/**/*.safetensors
+backend/storage/models/**/*.bin
+backend/storage/models/**/*.pt
+
+# IDE and OS metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

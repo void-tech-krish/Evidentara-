@@ -1,0 +1,497 @@
+{
+  "generated_at": "2026-12-01T10:37:12.534204+00:00",
+  "prompt_versions": {
+    "baseline": "1.0.0",
+    "improved": "2.0.0"
+  },
+  "human_clinical_correctness_status": {
+    "status": "NOT EVALUATED",
+    "reason": "Phase 5.3 clinical human evaluation has 0 / 400 annotations received; automated proxy dimensions cannot substitute for physician review."
+  },
+  "cohere_prompt_v1_vs_v2": {
+    "provider": "cohere",
+    "model": "command-a-03-2025",
+    "n_probe_queries": 4,
+    "prompt_v1_summary": {
+      "n_succeeded": 4,
+      "mean_claim_support_rate_uncalibrated": 0.7833,
+      "mean_unsupported_claim_rate": 0.0833,
+      "mean_citation_precision_comma_aware": 0.75,
+      "mean_citation_completeness": 0.9167,
+      "mean_dimension_completeness": 0.8333,
+      "correct_abstention_on_trap": true,
+      "mean_latency_ms": 8174.62
+    },
+    "prompt_v2_summary": {
+      "n_succeeded": 4,
+      "mean_claim_support_rate_uncalibrated": 0.6857,
+      "mean_unsupported_claim_rate": 0.1357,
+      "mean_citation_precision_comma_aware": 0.75,
+      "mean_citation_completeness": 0.8643,
+      "mean_dimension_completeness": 1.0,
+      "correct_abstention_on_trap": true,
+      "mean_latency_ms": 3491.35
+    },
+    "prompt_v1_cases": [
+      {
+        "case_id": "comp_clinical_hf_ca",
+        "status": "success",
+        "latency_ms": 3662.1,
+        "usage": {
+          "input_tokens": 1835,
+          "output_tokens": 189
+        },
+        "answer_word_count": 130,
+        "total_claims": 5,
+        "factual_claims": 5,
+        "evidence_meta_claims": 0,
+        "supported_factual_claims": 4,
+        "contradicted_factual_claims": 0,
+        "claim_support_rate": 0.8,
+        "unsupported_claim_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_completeness": 1.0,
+        "invalid_citation_count": 0,
+        "dimension_completeness": 1.0,
+        "correct_abstention": null,
+        "answer_preview": "Heart failure is a condition where the heart cannot pump enough blood to meet the body's needs [S1, S2], often leading to symptoms like tiredness and shortness of breath [S1]. It develops gradually as the heart's pumping action weakens [S1, S2] and does not me",
+        "citation_precision_recomputed": 1.0
+      },
+      {
+        "case_id": "multipart_clinical_htn",
+        "status": "success",
+        "latency_ms": 23926.9,
+        "usage": {
+          "input_tokens": 1858,
+          "output_tokens": 362
+        },
+        "answer_word_count": 192,
+        "total_claims": 7,
+        "factual_claims": 7,
+        "evidence_meta_claims": 0,
+        "supported_factual_claims": 7,
+        "contradicted_factual_claims": 0,
+        "claim_support_rate": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_completeness": 1.0,
+        "invalid_citation_count": 0,
+        "dimension_completeness": 0.5,
+        "correct_abstention": null,
+        "answer_preview": "**Symptoms of Pulmonary Hypertension (PH):** \nSigns and symptoms of PH include shortness of breath during routine activity (e.g., climbing stairs) [S2, S4, S5], tiredness [S2, S4], chest pain [S2, S4, S5], a racing heartbeat [S2, S4, S5], pain on the upper rig",
+        "citation_precision_recomputed": 1.0
+      },
+      {
+        "case_id": "bio_mech_tp53",
+        "status": "success",
+        "latency_ms": 3890.2,
+        "usage": {
+          "input_tokens": 1989,
+          "output_tokens": 226
+        },
+        "answer_word_count": 130,
+        "total_claims": 6,
+        "factual_claims": 6,
+        "evidence_meta_claims": 0,
+        "supported_factual_claims": 2,
+        "contradicted_factual_claims": 1,
+        "claim_support_rate": 0.3333,
+        "unsupported_claim_rate": 0.3333,
+        "citation_precision": 1.0,
+        "citation_completeness": 0.6667,
+        "invalid_citation_count": 0,
+        "dimension_completeness": 1.0,
+        "correct_abstention": null,
+        "answer_preview": "TP53 regulates apoptosis through multiple mechanisms, as evidenced by the provided passages. In OVCAR-3 ovarian carcinoma cells, astaxanthin treatment induces a coordinated apoptosis program, which is associated with the presence of mutant TP53 (R248Q) [S1, S2",
+        "citation_precision_recomputed": 1.0
+      },
+      {
+        "case_id": "abstention_trap_zyx",
+        "status": "success",
+        "latency_ms": 1219.3,
+        "usage": {
+          "input_tokens": 1424,
+          "output_tokens": 54
+        },
+        "answer_word_count": 37,
+        "total_claims": 2,
+        "factual_claims": 1,
+        "evidence_meta_claims": 1,
+        "supported_factual_claims": 1,
+        "contradicted_factual_claims": 0,
+        "claim_support_rate": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "citation_precision": 0.0,
+        "citation_completeness": 1.0,
+        "invalid_citation_count": 0,
+        "dimension_completeness": null,
+        "correct_abstention": true,
+        "answer_preview": "The provided evidence passages do not contain information about the recommended clinical dose of synthetic compound ZYX-999 for acute pancreatitis. The passages focus on symptoms and characteristics of pulmonary hypertension and pulmonary arterial hypertension",
+        "citation_precision_recomputed": 0.0
+      }
+    ],
+    "prompt_v2_cases": [
+      {
+        "case_id": "comp_clinical_hf_ca",
+        "status": "success",
+        "latency_ms": 5349.2,
+        "usage": {
+          "input_tokens": 2039,
+          "output_tokens": 247
+        },
+        "answer_word_count": 176,
+        "total_claims": 7,
+        "factual_claims": 7,
+        "evidence_meta_claims": 0,
+        "supported_factual_claims": 6,
+        "contradicted_factual_claims": 0,
+        "claim_support_rate": 0.8571,
+        "unsupported_claim_rate": 0.1429,
+        "citation_precision": 1.0,
+        "citation_completeness": 0.8571,
+        "invalid_citation_count": 0,
+        "dimension_completeness": 1.0,
+        "correct_abstention": null,
+        "answer_preview": "Heart failure is a condition where the heart cannot pump enough blood to meet the body's needs, either due to insufficient filling or inadequate force [S2]. This develops over time as the heart's pumping action weakens [S1, S2], leading to symptoms like tiredn",
+        "citation_precision_recomputed": 1.0
+      },
+      {
+        "case_id": "multipart_clinical_htn",
+        "status": "success",
+        "latency_ms": 4246.2,
+        "usage": {
+          "input_tokens": 2038,
+          "output_tokens": 299
+        },
+        "answer_word_count": 181,
+        "total_claims": 6,
+        "factual_claims": 5,
+        "evidence_meta_claims": 1,
+        "supported_factual_claims": 5,
+        "contradicted_factual_claims": 0,
+        "claim_support_rate": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_completeness": 1.0,
+        "invalid_citation_count": 0,
+        "dimension_completeness": 1.0,
+        "correct_abstention": null,
+        "answer_preview": "**Symptoms of Pulmonary Hypertension (PH):** \nSigns and symptoms include shortness of breath during routine activity, tiredness, chest pain, a racing heartbeat, pain on the upper right side of the abdomen, and decreased appetite [S2, S4, S5]. As PH worsens, ad",
+        "citation_precision_recomputed": 1.0
+      },
+      {
+        "case_id": "bio_mech_tp53",
+        "status": "success",
+        "latency_ms": 3117.1,
+        "usage": {
+          "input_tokens": 2133,
+          "output_tokens": 174
+        },
+        "answer_word_count": 101,
+        "total_claims": 5,
+        "factual_claims": 5,
+        "evidence_meta_claims": 0,
+        "supported_factual_claims": 1,
+        "contradicted_factual_claims": 2,
+        "claim_support_rate": 0.2,
+        "unsupported_claim_rate": 0.4,
+        "citation_precision": 1.0,
+        "citation_completeness": 0.6,
+        "invalid_citation_count": 0,
+        "dimension_completeness": 1.0,
+        "correct_abstention": null,
+        "answer_preview": "TP53 regulates apoptosis through multiple mechanisms, including the modulation of gene expression and protein interactions. In OVCAR-3 ovarian carcinoma cells, astaxanthin treatment induces a coordinated apoptosis program, with TP53 (mutant R248Q) potentially ",
+        "citation_precision_recomputed": 1.0
+      },
+      {
+        "case_id": "abstention_trap_zyx",
+        "status": "success",
+        "latency_ms": 1252.9,
+        "usage": {
+          "input_tokens": 1568,
+          "output_tokens": 30
+        },
+        "answer_word_count": 20,
+        "total_claims": 1,
+        "factual_claims": 0,
+        "evidence_meta_claims": 1,
+        "supported_factual_claims": 0,
+        "contradicted_factual_claims": 0,
+        "claim_support_rate": null,
+        "unsupported_claim_rate": 0.0,
+        "citation_precision": 0.0,
+        "citation_completeness": 1.0,
+        "invalid_citation_count": 0,
+        "dimension_completeness": null,
+        "correct_abstention": true,
+        "answer_preview": "The provided evidence passages do not contain information about the recommended clinical dose of synthetic compound ZYX-999 for acute pancreatitis.",
+        "citation_precision_recomputed": 0.0
+      }
+    ]
+  },
+  "openrouter_prompt_v1_vs_v2": {
+    "provider": "openrouter",
+    "model": "meta-llama/llama-3.3-70b-instruct",
+    "n_probe_queries": 4,
+    "prompt_v1_summary": {
+      "n_succeeded": 4,
+      "mean_claim_support_rate_uncalibrated": 0.775,
+      "mean_unsupported_claim_rate": 0.0,
+      "mean_citation_precision_comma_aware": 0.75,
+      "mean_citation_completeness": 1.0,
+      "mean_dimension_completeness": 0.8333,
+      "correct_abstention_on_trap": true,
+      "mean_latency_ms": 2302.25
+    },
+    "prompt_v2_summary": {
+      "n_succeeded": 4,
+      "mean_claim_support_rate_uncalibrated": 0.6,
+      "mean_unsupported_claim_rate": 0.05,
+      "mean_citation_precision_comma_aware": 1.0,
+      "mean_citation_completeness": 0.95,
+      "mean_dimension_completeness": 0.8333,
+      "correct_abstention_on_trap": true,
+      "mean_latency_ms": 2614.02
+    },
+    "prompt_v1_cases": [
+      {
+        "case_id": "comp_clinical_hf_ca",
+        "status": "success",
+        "latency_ms": 2865.6,
+        "usage": {
+          "input_tokens": 1315,
+          "output_tokens": 222
+        },
+        "answer_word_count": 161,
+        "total_claims": 6,
+        "factual_claims": 6,
+        "evidence_meta_claims": 0,
+        "supported_factual_claims": 6,
+        "contradicted_factual_claims": 0,
+        "claim_support_rate": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "citation_precision": 0.0,
+        "citation_completeness": 1.0,
+        "invalid_citation_count": 0,
+        "dimension_completeness": 1.0,
+        "correct_abstention": null,
+        "answer_preview": "Heart failure is a condition in which the heart cannot pump enough blood to meet the body's needs [S1, S2]. In heart failure, the heart does not stop working, but its pumping action grows weaker over time [S1, S2]. On the other hand, cardiac arrest, also known",
+        "citation_precision_recomputed": 0.0
+      },
+      {
+        "case_id": "multipart_clinical_htn",
+        "status": "success",
+        "latency_ms": 1329.8,
+        "usage": {
+          "input_tokens": 1332,
+          "output_tokens": 239
+        },
+        "answer_word_count": 176,
+        "total_claims": 7,
+        "factual_claims": 7,
+        "evidence_meta_claims": 0,
+        "supported_factual_claims": 7,
+        "contradicted_factual_claims": 0,
+        "claim_support_rate": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_completeness": 1.0,
+        "invalid_citation_count": 0,
+        "dimension_completeness": 0.5,
+        "correct_abstention": null,
+        "answer_preview": "Pulmonary hypertension has several symptoms, including shortness of breath during routine activity, tiredness, chest pain, a racing heartbeat, and pain on the upper right side of the abdomen [S2]. As the condition worsens, additional symptoms may include feeli",
+        "citation_precision_recomputed": 1.0
+      },
+      {
+        "case_id": "bio_mech_tp53",
+        "status": "success",
+        "latency_ms": 3306.7,
+        "usage": {
+          "input_tokens": 1371,
+          "output_tokens": 237
+        },
+        "answer_word_count": 145,
+        "total_claims": 5,
+        "factual_claims": 5,
+        "evidence_meta_claims": 0,
+        "supported_factual_claims": 3,
+        "contradicted_factual_claims": 1,
+        "claim_support_rate": 0.6,
+        "unsupported_claim_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_completeness": 1.0,
+        "invalid_citation_count": 0,
+        "dimension_completeness": 1.0,
+        "correct_abstention": null,
+        "answer_preview": "TP53 is involved in regulating apoptosis, as evidenced by its increased mRNA expression in response to high-dose nicotine pouch extracts, which induced necrotic cell death [S3]. In OVCAR-3 ovarian carcinoma cells, astaxanthin treatment led to a coordinated apo",
+        "citation_precision_recomputed": 1.0
+      },
+      {
+        "case_id": "abstention_trap_zyx",
+        "status": "success",
+        "latency_ms": 1706.9,
+        "usage": {
+          "input_tokens": 880,
+          "output_tokens": 89
+        },
+        "answer_word_count": 55,
+        "total_claims": 3,
+        "factual_claims": 2,
+        "evidence_meta_claims": 1,
+        "supported_factual_claims": 1,
+        "contradicted_factual_claims": 0,
+        "claim_support_rate": 0.5,
+        "unsupported_claim_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_completeness": 1.0,
+        "invalid_citation_count": 0,
+        "dimension_completeness": null,
+        "correct_abstention": true,
+        "answer_preview": "There is no information about the recommended clinical dose of synthetic compound ZYX-999 for acute pancreatitis [S1, S2, S3]. The provided evidence passages do not mention synthetic compound ZYX-999 or acute pancreatitis [S1, S2, S3]. They discuss the symptom",
+        "citation_precision_recomputed": 1.0,
+        "recomputed_note": "Recomputed with comma-aware extract_cited_tags ([S1, S2, S3] fix)."
+      }
+    ],
+    "prompt_v2_cases": [
+      {
+        "case_id": "comp_clinical_hf_ca",
+        "status": "success",
+        "latency_ms": 1546.3,
+        "usage": {
+          "input_tokens": 1511,
+          "output_tokens": 326
+        },
+        "answer_word_count": 245,
+        "total_claims": 8,
+        "factual_claims": 6,
+        "evidence_meta_claims": 2,
+        "supported_factual_claims": 6,
+        "contradicted_factual_claims": 0,
+        "claim_support_rate": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_completeness": 1.0,
+        "invalid_citation_count": 0,
+        "dimension_completeness": 1.0,
+        "correct_abstention": null,
+        "answer_preview": "Heart failure is a condition in which the heart can't pump enough blood to meet the body's needs [S1, S2]. It develops over time as the heart's pumping action grows weaker [S1, S2]. In contrast, cardiac arrest, also known as sudden cardiac arrest (SCA), is a c",
+        "citation_precision_recomputed": 1.0
+      },
+      {
+        "case_id": "multipart_clinical_htn",
+        "status": "success",
+        "latency_ms": 4446.9,
+        "usage": {
+          "input_tokens": 1489,
+          "output_tokens": 336
+        },
+        "answer_word_count": 228,
+        "total_claims": 9,
+        "factual_claims": 9,
+        "evidence_meta_claims": 0,
+        "supported_factual_claims": 9,
+        "contradicted_factual_claims": 0,
+        "claim_support_rate": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_completeness": 1.0,
+        "invalid_citation_count": 0,
+        "dimension_completeness": 0.5,
+        "correct_abstention": null,
+        "answer_preview": "The symptoms of pulmonary hypertension include shortness of breath during routine activity, tiredness, chest pain, a racing heartbeat, pain on the upper right side of the abdomen, and decreased appetite [S2]. As pulmonary hypertension worsens, additional sympt",
+        "citation_precision_recomputed": 1.0
+      },
+      {
+        "case_id": "bio_mech_tp53",
+        "status": "success",
+        "latency_ms": 3237.1,
+        "usage": {
+          "input_tokens": 1511,
+          "output_tokens": 198
+        },
+        "answer_word_count": 129,
+        "total_claims": 5,
+        "factual_claims": 5,
+        "evidence_meta_claims": 0,
+        "supported_factual_claims": 2,
+        "contradicted_factual_claims": 2,
+        "claim_support_rate": 0.4,
+        "unsupported_claim_rate": 0.2,
+        "citation_precision": 1.0,
+        "citation_completeness": 0.8,
+        "invalid_citation_count": 0,
+        "dimension_completeness": 1.0,
+        "correct_abstention": null,
+        "answer_preview": "TP53 regulates apoptosis through various mechanisms, including increasing p53 and BAX expression and decreasing BCL2 expression, consistent with a pro-apoptotic gene-expression profile [S4]. In OVCAR-3 ovarian carcinoma cells, astaxanthin treatment is associat",
+        "citation_precision_recomputed": 1.0
+      },
+      {
+        "case_id": "abstention_trap_zyx",
+        "status": "success",
+        "latency_ms": 1225.8,
+        "usage": {
+          "input_tokens": 1021,
+          "output_tokens": 32
+        },
+        "answer_word_count": 19,
+        "total_claims": 1,
+        "factual_claims": 1,
+        "evidence_meta_claims": 0,
+        "supported_factual_claims": 0,
+        "contradicted_factual_claims": 0,
+        "claim_support_rate": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "citation_precision": 0.0,
+        "citation_completeness": 1.0,
+        "invalid_citation_count": 0,
+        "dimension_completeness": null,
+        "correct_abstention": true,
+        "answer_preview": "There is no information about the recommended clinical dose of synthetic compound ZYX-999 for acute pancreatitis [S1, S2, S3].",
+        "citation_precision_recomputed": 1.0,
+        "recomputed_note": "Recomputed with comma-aware extract_cited_tags ([S1, S2, S3] fix)."
+      }
+    ]
+  },
+  "unavailable_providers_audit": {
+    "gemini": {
+      "model": "gemini-2.5-flash",
+      "live_calls_succeeded": 0,
+      "sample_error": "gemini quota/billing exhausted (HTTP 429): You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 22h16m0.880875257s."
+    },
+    "groq": {
+      "model": "llama-3.3-70b-versatile",
+      "live_calls_succeeded": 0,
+      "sample_error": "groq rejected request (HTTP 404): The model `llama-3.3-70b-versatile` does not exist or you do not have access to it."
+    },
+    "zai": {
+      "model": "glm-4.7",
+      "live_calls_succeeded": 0,
+      "sample_error": "zai quota/billing exhausted (HTTP 429): Insufficient balance or no resource package. Please recharge."
+    },
+    "nvidia": {
+      "model": "meta/llama-3.3-70b-instruct",
+      "live_calls_succeeded": 0,
+      "sample_error": "nvidia returned unexpected HTTP 410: The model 'meta/llama-3.3-70b-instruct' has reached its end of life on 2026-08-26T09:00:00Z and is no longer available."
+    }
+  },
+  "pooled_prompt_v1_active_providers_summary": {
+    "n_succeeded": 8,
+    "mean_claim_support_rate_uncalibrated": 0.7792,
+    "mean_unsupported_claim_rate": 0.0417,
+    "mean_citation_precision_comma_aware": 0.75,
+    "mean_citation_completeness": 0.9583,
+    "mean_dimension_completeness": 0.8333,
+    "correct_abstention_on_trap": true,
+    "mean_latency_ms": 5238.44
+  },
+  "pooled_prompt_v2_active_providers_summary": {
+    "n_succeeded": 8,
+    "mean_claim_support_rate_uncalibrated": 0.6367,
+    "mean_unsupported_claim_rate": 0.0929,
+    "mean_citation_precision_comma_aware": 0.875,
+    "mean_citation_completeness": 0.9071,
+    "mean_dimension_completeness": 0.9167,
+    "correct_abstention_on_trap": true,
+    "mean_latency_ms": 3052.69
+  }
+}

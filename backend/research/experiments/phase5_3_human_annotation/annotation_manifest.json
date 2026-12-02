@@ -1,0 +1,100 @@
+{
+  "phase": "5.3",
+  "title": "Human Expert Annotation Pilot Dataset & Protocol Manifest",
+  "timestamp": "2026-11-25T04:52:51.078924+00:00",
+  "guideline_version": "1.0.0",
+  "human_annotation_status": "pending_human_annotation",
+  "annotations_received_count": 0,
+  "independently_annotated_pairs": 0,
+  "missing_annotations": 200,
+  "disagreements": 0,
+  "adjudicated_pairs": 0,
+  "qualified_experts_assigned": false,
+  "sampling": {
+    "sampling_seed": 42,
+    "shuffle_seed_annotator_a": 101,
+    "shuffle_seed_annotator_b": 202,
+    "total_eligible_pairs": 200,
+    "unique_pmids": 180,
+    "pool_counts": {
+      "independent_rag_corpus": 80,
+      "phase5_2d_dev_audit": 120
+    },
+    "stratum_counts": {
+      "audit_correct_consistent": 25,
+      "audit_correct_inconsistent": 35,
+      "audit_false_negative": 25,
+      "audit_false_positive": 35,
+      "rag_factoid_high_overlap_ge_0.35": 9,
+      "rag_factoid_low_overlap_lt_0.35": 6,
+      "rag_list_high_overlap_ge_0.35": 13,
+      "rag_list_low_overlap_lt_0.35": 9,
+      "rag_summary_high_overlap_ge_0.35": 11,
+      "rag_summary_low_overlap_lt_0.35": 25,
+      "rag_yesno_high_overlap_ge_0.35": 5,
+      "rag_yesno_low_overlap_lt_0.35": 2
+    },
+    "lexical_overlap_counts": {
+      "high_overlap_ge_0.35": 150,
+      "low_overlap_lt_0.35": 50
+    },
+    "bionli_train_overlap_pairs": 0,
+    "bionli_dev_overlap_pairs": 120,
+    "pool_a_candidate_pool_size": 300,
+    "pool_a_exclusions": {
+      "excluded_missing_pmid_or_text": 0,
+      "excluded_bionli_overlap": 0,
+      "excluded_duplicate_pair": 0
+    },
+    "pool_b_exclusions": {
+      "excluded_train_pmid_overlap": 0,
+      "excluded_empty": 0
+    },
+    "restricted_sidecar_summary": {
+      "bionli_prediction_counts": {
+        "CONSISTENT": 98,
+        "INCONSISTENT": 102
+      },
+      "bionli_score_bucket_counts": {
+        "high_score_gt_0.7": 49,
+        "low_score_lt_0.3": 40,
+        "borderline_0.3_to_0.7": 111
+      },
+      "note": "Stored strictly in restricted_evaluation_sidecar.jsonl; excluded from annotator templates."
+    }
+  },
+  "artifacts": {
+    "eligible_pairs_catalog.jsonl": {
+      "size_bytes": 401965,
+      "sha256": "66fd88fbcce31795a18c4d6b1f80c5d0f1247c803fc90cca3cf9c42a2d93964b"
+    },
+    "restricted_evaluation_sidecar.jsonl": {
+      "size_bytes": 88286,
+      "sha256": "ff250fa1342eeffa8a550dab581d4a0308a0002e111e95179f9c4b72142c136e"
+    },
+    "annotator_A_template.csv": {
+      "size_bytes": 246575,
+      "sha256": "a40ef414cf4675e37f68f998b99120f1b3833e3ebe8e929c79401b9dd44ed4e4"
+    },
+    "annotator_A_template.jsonl": {
+      "size_bytes": 312355,
+      "sha256": "bf0e5a2649a71d6c9ccf38869bada5859f56392fd32bd44b1b8bf9a04f200f00"
+    },
+    "annotator_B_template.csv": {
+      "size_bytes": 246575,
+      "sha256": "af457ff7a926cd3432dc036e8e48263909c3d28c957368fd9a21abf1882d1585"
+    },
+    "annotator_B_template.jsonl": {
+      "size_bytes": 312355,
+      "sha256": "14e8334269c00c55d935b273b9b7c053d7a6b026e17863a5a45c767c0f94900b"
+    },
+    "adjudication_template.csv": {
+      "size_bytes": 248029,
+      "sha256": "79d4c3c192a383138ed8a41667685193e0fe4db92b0dac8352c0654c1b3aba62"
+    },
+    "adjudication_template.jsonl": {
+      "size_bytes": 337703,
+      "sha256": "acfd4cc632adf75a4987bb9d25befbca4250dc18debcbfc7cec23d4537608075"
+    }
+  }
+}

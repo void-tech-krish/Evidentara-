@@ -1,0 +1,455 @@
+{
+  "generated_at_utc": "2026-12-01T09:46:47.747223+00:00",
+  "bionli_dev_analysis": {
+    "total_examples": 12806,
+    "truncation_impact": {
+      "truncated_total": 398,
+      "truncated_errors": 55,
+      "non_trunc_total": 12408,
+      "non_trunc_errors": 1571,
+      "truncated_error_rate": 0.1382,
+      "non_truncated_error_rate": 0.1266
+    },
+    "subgroups": [
+      {
+        "category": "SEP",
+        "support": 2820,
+        "correct": 2601,
+        "accuracy": 0.9223,
+        "fp": 219,
+        "fn": 0
+      },
+      {
+        "category": "pos",
+        "support": 2820,
+        "correct": 2563,
+        "accuracy": 0.9089,
+        "fp": 0,
+        "fn": 257
+      },
+      {
+        "category": "SEN",
+        "support": 2820,
+        "correct": 2533,
+        "accuracy": 0.8982,
+        "fp": 287,
+        "fn": 0
+      },
+      {
+        "category": "SREO",
+        "support": 2346,
+        "correct": 2192,
+        "accuracy": 0.9344,
+        "fp": 154,
+        "fn": 0
+      },
+      {
+        "category": "posToNeg",
+        "support": 985,
+        "correct": 691,
+        "accuracy": 0.7015,
+        "fp": 294,
+        "fn": 0
+      },
+      {
+        "category": "LPR",
+        "support": 403,
+        "correct": 272,
+        "accuracy": 0.6749,
+        "fp": 131,
+        "fn": 0
+      },
+      {
+        "category": "swap_number",
+        "support": 355,
+        "correct": 207,
+        "accuracy": 0.5831,
+        "fp": 148,
+        "fn": 0
+      },
+      {
+        "category": "negToPos",
+        "support": 90,
+        "correct": 16,
+        "accuracy": 0.1778,
+        "fp": 74,
+        "fn": 0
+      },
+      {
+        "category": "generation_nd_SEN",
+        "support": 74,
+        "correct": 55,
+        "accuracy": 0.7432,
+        "fp": 19,
+        "fn": 0
+      },
+      {
+        "category": "generation",
+        "support": 38,
+        "correct": 17,
+        "accuracy": 0.4474,
+        "fp": 21,
+        "fn": 0
+      },
+      {
+        "category": "generation_nd",
+        "support": 27,
+        "correct": 20,
+        "accuracy": 0.7407,
+        "fp": 7,
+        "fn": 0
+      },
+      {
+        "category": "SRE",
+        "support": 26,
+        "correct": 11,
+        "accuracy": 0.4231,
+        "fp": 15,
+        "fn": 0
+      },
+      {
+        "category": "generation_nd_SRE",
+        "support": 2,
+        "correct": 2,
+        "accuracy": 1.0,
+        "fp": 0,
+        "fn": 0
+      }
+    ]
+  },
+  "medical_diagnostic_probes": {
+    "total_probes": 15,
+    "passed_probes": 13,
+    "accuracy_on_probes": 0.8667,
+    "probe_3way_summary": {
+      "total_samples": 11,
+      "accuracy": 0.8182,
+      "macro_precision": 0.5714,
+      "macro_recall": 0.5556,
+      "macro_f1": 0.5444,
+      "weighted_f1": 0.8152,
+      "per_class": {
+        "supported": {
+          "precision": 0.7143,
+          "recall": 1.0,
+          "f1": 0.8333,
+          "support": 5,
+          "true_positives": 5,
+          "false_positives": 2,
+          "false_negatives": 0
+        },
+        "insufficient_evidence": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0,
+          "true_positives": 0,
+          "false_positives": 0,
+          "false_negatives": 0
+        },
+        "contradicted": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 6,
+          "true_positives": 4,
+          "false_positives": 0,
+          "false_negatives": 2
+        }
+      },
+      "confusion_matrix": {
+        "supported": {
+          "supported": 5,
+          "insufficient_evidence": 0,
+          "contradicted": 0
+        },
+        "insufficient_evidence": {
+          "supported": 0,
+          "insufficient_evidence": 0,
+          "contradicted": 0
+        },
+        "contradicted": {
+          "supported": 2,
+          "insufficient_evidence": 0,
+          "contradicted": 4
+        }
+      }
+    },
+    "details": [
+      {
+        "id": "med_ent_1",
+        "error_mode": "valid_entailment",
+        "expected": "supported",
+        "actual_status": "supported",
+        "raw_label": "entailment",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "med_ent_2",
+        "error_mode": "valid_entailment",
+        "expected": "supported",
+        "actual_status": "supported",
+        "raw_label": "entailment",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "med_ent_3",
+        "error_mode": "valid_entailment",
+        "expected": "supported",
+        "actual_status": "supported",
+        "raw_label": "entailment",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "med_ent_4",
+        "error_mode": "valid_entailment",
+        "expected": "supported",
+        "actual_status": "supported",
+        "raw_label": "entailment",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "med_neg_1",
+        "error_mode": "negation_error",
+        "expected": "contradicted",
+        "actual_status": "contradicted",
+        "raw_label": "contradiction",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "med_neg_2",
+        "error_mode": "negation_error",
+        "expected": "contradicted",
+        "actual_status": "contradicted",
+        "raw_label": "contradiction",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "med_neg_3",
+        "error_mode": "negation_error",
+        "expected": "contradicted",
+        "actual_status": "contradicted",
+        "raw_label": "contradiction",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "med_num_1",
+        "error_mode": "numerical_mismatch",
+        "expected": "contradicted",
+        "actual_status": "supported",
+        "raw_label": "entailment",
+        "calibrated": false,
+        "passed": false
+      },
+      {
+        "id": "med_dos_1",
+        "error_mode": "drug_dosage_mismatch",
+        "expected": "contradicted",
+        "actual_status": "contradicted",
+        "raw_label": "contradiction",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "med_ent_sub_1",
+        "error_mode": "entity_substitution",
+        "expected": "contradicted",
+        "actual_status": "supported",
+        "raw_label": "entailment",
+        "calibrated": false,
+        "passed": false
+      },
+      {
+        "id": "med_causal_1",
+        "error_mode": "unsupported_causal",
+        "expected": "not_supported",
+        "actual_status": "insufficient_evidence",
+        "raw_label": "neutral",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "med_meta_1",
+        "error_mode": "evidence_meta_gating",
+        "expected": "not_evaluated",
+        "actual_status": "not_evaluated",
+        "raw_label": "not_evaluated",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "med_meta_2",
+        "error_mode": "evidence_meta_gating",
+        "expected": "not_evaluated",
+        "actual_status": "not_evaluated",
+        "raw_label": "not_evaluated",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "med_uncited_1",
+        "error_mode": "uncited_claim_guard",
+        "expected": "insufficient_evidence",
+        "actual_status": "insufficient_evidence",
+        "raw_label": "insufficient_evidence",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "med_trunc_1",
+        "error_mode": "context_truncation",
+        "expected": "supported",
+        "actual_status": "supported",
+        "raw_label": "entailment",
+        "calibrated": false,
+        "passed": true
+      }
+    ]
+  },
+  "biomedical_diagnostic_probes": {
+    "total_probes": 9,
+    "passed_probes": 6,
+    "accuracy_on_probes": 0.6667,
+    "details": [
+      {
+        "id": "bio_cons_1",
+        "error_mode": "mechanistic_consistent",
+        "expected": "supported",
+        "actual_status": "insufficient_evidence",
+        "raw_label": "INCONSISTENT",
+        "applicability_category": "molecular_interaction",
+        "applicability_status": "applicable",
+        "calibrated": false,
+        "passed": false
+      },
+      {
+        "id": "bio_cons_2",
+        "error_mode": "mechanistic_consistent",
+        "expected": "supported",
+        "actual_status": "insufficient_evidence",
+        "raw_label": "INCONSISTENT",
+        "applicability_category": "molecular_interaction",
+        "applicability_status": "applicable",
+        "calibrated": false,
+        "passed": false
+      },
+      {
+        "id": "bio_rev_1",
+        "error_mode": "mechanistic_reversal",
+        "expected": "inconsistent",
+        "actual_status": "insufficient_evidence",
+        "raw_label": "INCONSISTENT",
+        "applicability_category": "molecular_interaction",
+        "applicability_status": "applicable",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "bio_rev_2",
+        "error_mode": "mechanistic_reversal",
+        "expected": "inconsistent",
+        "actual_status": "insufficient_evidence",
+        "raw_label": "INCONSISTENT",
+        "applicability_category": "molecular_interaction",
+        "applicability_status": "applicable",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "bio_neg_1",
+        "error_mode": "negation_error",
+        "expected": "inconsistent",
+        "actual_status": "insufficient_evidence",
+        "raw_label": "INCONSISTENT",
+        "applicability_category": "mechanistic_consistency",
+        "applicability_status": "applicable",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "bio_ent_1",
+        "error_mode": "entity_substitution",
+        "expected": "not_supported_or_inadequate",
+        "actual_status": "insufficient_evidence",
+        "raw_label": "INCONSISTENT",
+        "applicability_category": "mechanistic_consistency",
+        "applicability_status": "applicable",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "bio_ood_comp",
+        "error_mode": "ood_drug_composition",
+        "expected": "not_evaluated",
+        "actual_status": "not_evaluated",
+        "raw_label": "not_evaluated",
+        "applicability_category": "drug_composition",
+        "applicability_status": "out_of_scope",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "bio_ood_fact",
+        "error_mode": "ood_biomedical_factoid",
+        "expected": "not_evaluated",
+        "actual_status": "not_evaluated",
+        "raw_label": "not_evaluated",
+        "applicability_category": "biomedical_factoid",
+        "applicability_status": "out_of_scope",
+        "calibrated": false,
+        "passed": true
+      },
+      {
+        "id": "bio_inadeq_1",
+        "error_mode": "context_truncation_guard",
+        "expected": "not_evaluated",
+        "actual_status": "insufficient_evidence",
+        "raw_label": "insufficient_evidence",
+        "applicability_category": "molecular_interaction",
+        "applicability_status": "insufficient_context",
+        "calibrated": false,
+        "passed": false
+      }
+    ]
+  },
+  "extractor_checks": {
+    "extracted_claims_count": 3,
+    "claims_detail": [
+      {
+        "id": "C1",
+        "text": "Smith et al. showed TP53 reduces apoptosis vs. controls.",
+        "source_ids": [
+          "[S1]",
+          "[S2]"
+        ]
+      },
+      {
+        "id": "C2",
+        "text": "Defibrillation restores rhythm.",
+        "source_ids": [
+          "[S3]"
+        ]
+      },
+      {
+        "id": "C3",
+        "text": "Heart failure weakens pumping.",
+        "source_ids": [
+          "[S4]"
+        ]
+      }
+    ],
+    "comma_citation_precision": 1.0,
+    "comma_cited_tags": [
+      "[S1]",
+      "[S2]",
+      "[S3]"
+    ]
+  }
+}

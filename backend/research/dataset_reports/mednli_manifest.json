@@ -1,0 +1,14 @@
+{
+  "dataset": "MedNLI",
+  "version": "1.0.0",
+  "source": "PhysioNet (https://physionet.org/content/mednli/1.0.0/)",
+  "license": "PhysioNet Credentialed Access (Restricted Data Use Agreement)",
+  "status": "pending_authorization",
+  "splits_available": {
+    "train": false,
+    "dev": false,
+    "test": false
+  },
+  "raw_directory": "E:\\MedBioRAG\\backend\\data\\raw\\verification\\medical\\mednli",
+  "access_requirements": "Credentialed PhysioNet account, CITI training completion, and signed Data Use Agreement required. Do not bypass access."
+}

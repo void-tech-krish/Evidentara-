@@ -1,0 +1,267 @@
+{
+  "generated_at": "2026-12-01T10:35:18.943453+00:00",
+  "medical_multidoc_qrels_status": {
+    "status": "NOT EVALUATED",
+    "domain": "medical",
+    "corpus": "MedQuAD (NIH Clinical Guidelines)",
+    "chunk_count": 22661,
+    "evaluated_queries": 0,
+    "reason": "MedQuAD QA pairs lack multi-document relevance annotations across the 22,661 clinical corpus chunks. While each question maps to its origin document, exhaustive relevance judgments (qrels) across all other medical documents do not exist in the original NIH MedQuAD release. Reporting synthetic or self-retrieved relevance scores would violate research integrity."
+  },
+  "medical_heldout_known_item_benchmark": {
+    "benchmark_source": "benchmark_v1/medical_benchmark_v1.jsonl (strictly disjoint from Step 2 validation)",
+    "note": "Known-item origin lookup across MedQuAD docs, NOT exhaustive multi-document qrels.",
+    "n_queries": 36,
+    "v1_baseline_hybrid_ce_ret20": {
+      "metrics_ci95": {
+        "recall@5": {
+          "mean": 0.9722,
+          "ci95_low": 0.9167,
+          "ci95_high": 1.0
+        },
+        "recall@10": {
+          "mean": 0.9722,
+          "ci95_low": 0.9167,
+          "ci95_high": 1.0
+        },
+        "precision@5": {
+          "mean": 0.1944,
+          "ci95_low": 0.1833,
+          "ci95_high": 0.2
+        },
+        "precision@10": {
+          "mean": 0.0972,
+          "ci95_low": 0.0917,
+          "ci95_high": 0.1
+        },
+        "mrr": {
+          "mean": 0.9375,
+          "ci95_low": 0.8611,
+          "ci95_high": 1.0
+        },
+        "ndcg@5": {
+          "mean": 0.9462,
+          "ci95_low": 0.8765,
+          "ci95_high": 1.0
+        },
+        "ndcg@10": {
+          "mean": 0.9462,
+          "ci95_low": 0.8765,
+          "ci95_high": 1.0
+        }
+      },
+      "stub_hits_in_top10": 0
+    },
+    "v2_improved_hybrid_ce_ret20": {
+      "metrics_ci95": {
+        "recall@5": {
+          "mean": 0.9722,
+          "ci95_low": 0.9167,
+          "ci95_high": 1.0
+        },
+        "recall@10": {
+          "mean": 0.9722,
+          "ci95_low": 0.9167,
+          "ci95_high": 1.0
+        },
+        "precision@5": {
+          "mean": 0.1944,
+          "ci95_low": 0.1833,
+          "ci95_high": 0.2
+        },
+        "precision@10": {
+          "mean": 0.0972,
+          "ci95_low": 0.0917,
+          "ci95_high": 0.1
+        },
+        "mrr": {
+          "mean": 0.919,
+          "ci95_low": 0.8403,
+          "ci95_high": 0.9861
+        },
+        "ndcg@5": {
+          "mean": 0.9323,
+          "ci95_low": 0.8609,
+          "ci95_high": 0.9897
+        },
+        "ndcg@10": {
+          "mean": 0.9323,
+          "ci95_low": 0.8609,
+          "ci95_high": 0.9897
+        }
+      },
+      "stub_hits_in_top10": 0
+    }
+  },
+  "medical_heldout_comparative_benchmark": {
+    "n_queries": 6,
+    "v1_both_covered": 6,
+    "v2_both_covered": 6,
+    "v1_stub_hits": 1,
+    "v2_stub_hits": 0,
+    "per_query": [
+      {
+        "benchmark_id": "med_bench_comparative_01",
+        "question": "What is the difference between heart failure and cardiac arrest?",
+        "expected_entities": [
+          "heart failure",
+          "cardiac arrest"
+        ],
+        "v1_baseline": {
+          "e1_hits": 1,
+          "e2_hits": 4,
+          "both_covered": true,
+          "stub_hits": 1
+        },
+        "v2_improved": {
+          "e1_hits": 2,
+          "e2_hits": 3,
+          "both_covered": true,
+          "stub_hits": 0
+        }
+      },
+      {
+        "benchmark_id": "med_bench_comparative_02",
+        "question": "Compare type 1 diabetes and type 2 diabetes",
+        "expected_entities": [
+          "type 1 diabetes",
+          "type 2 diabetes"
+        ],
+        "v1_baseline": {
+          "e1_hits": 5,
+          "e2_hits": 4,
+          "both_covered": true,
+          "stub_hits": 0
+        },
+        "v2_improved": {
+          "e1_hits": 3,
+          "e2_hits": 4,
+          "both_covered": true,
+          "stub_hits": 0
+        }
+      },
+      {
+        "benchmark_id": "med_bench_comparative_03",
+        "question": "How does ischemic stroke differ from hemorrhagic stroke?",
+        "expected_entities": [
+          "ischemic stroke",
+          "hemorrhagic stroke"
+        ],
+        "v1_baseline": {
+          "e1_hits": 5,
+          "e2_hits": 3,
+          "both_covered": true,
+          "stub_hits": 0
+        },
+        "v2_improved": {
+          "e1_hits": 3,
+          "e2_hits": 3,
+          "both_covered": true,
+          "stub_hits": 0
+        }
+      },
+      {
+        "benchmark_id": "med_bench_comparative_04",
+        "question": "What is the difference between Crohn's disease and ulcerative colitis?",
+        "expected_entities": [
+          "crohn",
+          "ulcerative colitis"
+        ],
+        "v1_baseline": {
+          "e1_hits": 3,
+          "e2_hits": 3,
+          "both_covered": true,
+          "stub_hits": 0
+        },
+        "v2_improved": {
+          "e1_hits": 4,
+          "e2_hits": 4,
+          "both_covered": true,
+          "stub_hits": 0
+        }
+      },
+      {
+        "benchmark_id": "med_bench_comparative_05",
+        "question": "Compare osteoarthritis and rheumatoid arthritis",
+        "expected_entities": [
+          "osteoarthritis",
+          "rheumatoid arthritis"
+        ],
+        "v1_baseline": {
+          "e1_hits": 1,
+          "e2_hits": 4,
+          "both_covered": true,
+          "stub_hits": 0
+        },
+        "v2_improved": {
+          "e1_hits": 3,
+          "e2_hits": 3,
+          "both_covered": true,
+          "stub_hits": 0
+        }
+      },
+      {
+        "benchmark_id": "med_bench_comparative_06",
+        "question": "What is the difference between hypothyroidism and hyperthyroidism?",
+        "expected_entities": [
+          "hypothyroidism",
+          "hyperthyroidism"
+        ],
+        "v1_baseline": {
+          "e1_hits": 3,
+          "e2_hits": 3,
+          "both_covered": true,
+          "stub_hits": 0
+        },
+        "v2_improved": {
+          "e1_hits": 2,
+          "e2_hits": 3,
+          "both_covered": true,
+          "stub_hits": 0
+        }
+      }
+    ]
+  },
+  "step2_comparative_benchmark_12q": {
+    "total_queries": 12,
+    "v1_both_entities_covered_count": 10,
+    "v2_improved_both_entities_covered_count": 12,
+    "v1_stub_contaminations": 1,
+    "v2_stub_contaminations": 0
+  },
+  "biomedical_retrieval_comparison": {
+    "bioasq_full_corpus_with_snippets": {
+      "warning": "Self-referential full corpus contains BioASQ snippets.",
+      "n_queries": 8,
+      "v1_hybrid_k60": {
+        "recall@5": 0.4697,
+        "recall@10": 0.5866,
+        "precision@5": 0.8,
+        "precision@10": 0.6125,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "ndcg@10": 0.8926
+      },
+      "v2_hybrid_k60_medcpt_ret20": {
+        "recall@5": 0.4697,
+        "recall@10": 0.601,
+        "precision@5": 0.8,
+        "precision@10": 0.6375,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "ndcg@10": 0.9093
+      }
+    },
+    "independent_pubmed_only_track": {
+      "status": "0_gt_pmids_in_local_pubmed",
+      "recall@10": 0.0,
+      "mrr": 0.0,
+      "reason": "Local PubMed-NCBI sample (495 abstracts) shares 0 PMIDs with the 116 BioASQ 8B GT PMIDs."
+    },
+    "step5_biomedical_benchmark_18q": {
+      "n_queries": 18,
+      "queries_with_nonempty_evidence": 18,
+      "stub_hits_in_top5": 0
+    }
+  }
+}

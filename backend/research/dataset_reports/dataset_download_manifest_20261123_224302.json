@@ -1,0 +1,24 @@
+{
+  "project": "Evidentara",
+  "generated_at": "2026-11-23T17:12:57.510961+00:00",
+  "backend_root": "E:\\MedBioRAG\\backend",
+  "datasets": [
+    {
+      "dataset": "PubMed targeted starter sample",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/ and NCBI E-utilities",
+      "query": "((\"molecular biology\"[Title/Abstract]) OR (\"protein structure\"[Title/Abstract]) OR (\"gene expression\"[Title/Abstract]) OR (\"cell signaling\"[Title/Abstract]) OR (\"biomedical research\"[Title/Abstract])) AND (\"2018/01/01\"[Date - Publication] : \"3000\"[Date - Publication])",
+      "requested_records": 100,
+      "retrieved_pmids": 100,
+      "records_with_title_or_abstract": 100,
+      "jsonl_output": "data\\raw\\biomedical\\pubmed\\pubmed_starter_sample.jsonl",
+      "raw_xml_output": "data\\raw\\biomedical\\pubmed\\pubmed_starter_sample.xml",
+      "sha256_jsonl": "3cf7f9708c3249491fd624237057cee1590fb3a3ae505cbc7bcda8f7389e0d09",
+      "rights_note": "For local research ingestion only at first. PubMed abstracts may be copyrighted; verify each record's rights before redistribution or public deployment."
+    }
+  ],
+  "warnings": [
+    "BioASQ public Task 8B sample is an older parser-development sample, not the 2026 Task 14b benchmark.",
+    "BioASQ14 Task 14b development/training data requires BioASQ registration/login.",
+    "PubMed abstracts can carry publisher-specific rights; do not redistribute without checking article-level terms."
+  ]
+}

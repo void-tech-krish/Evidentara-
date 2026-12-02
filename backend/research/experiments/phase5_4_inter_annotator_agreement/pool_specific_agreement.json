@@ -1,0 +1,33 @@
+{
+  "phase": "5.4",
+  "status": "not_estimable_blocked_preflight",
+  "pool_a_independent_rag_corpus": {
+    "expected_pairs": 80,
+    "evaluated_pairs": 0,
+    "cohen_kappa": null,
+    "raw_agreement": null
+  },
+  "pool_b_phase5_2d_dev_audit": {
+    "expected_pairs": 120,
+    "evaluated_pairs": 0,
+    "cohen_kappa": null,
+    "raw_agreement": null,
+    "limitation": "Derived from BioNLI dev evaluation; never valid as independent test or calibration evidence."
+  },
+  "combined": {
+    "expected_pairs": 200,
+    "evaluated_pairs": 0,
+    "cohen_kappa": null,
+    "raw_agreement": null
+  },
+  "blockers": [
+    "BIO_REVIEWER_A qualification records not verified (qualification_verified=false or missing credentials/COI/confidentiality).",
+    "BIO_REVIEWER_B qualification records not verified (qualification_verified=false or missing credentials/COI/confidentiality).",
+    "No submitted Reviewer A file archived in raw_submissions/reviewer_A/.",
+    "No submitted Reviewer B file archived in raw_submissions/reviewer_B/.",
+    "Reviewer A completed valid annotations = 0 / 200 (200 pending).",
+    "Reviewer B completed valid annotations = 0 / 200 (200 pending).",
+    "Collection manifest reports human_annotation_status='pending_human_annotation', expected 'completed'.",
+    "Common completed unique pair_ids = 0 / 200."
+  ]
+}
